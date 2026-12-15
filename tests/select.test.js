@@ -238,3 +238,11 @@ test('select: pickWeekly — პოლიტიკური ვიდეოე�
   const picked = pickWeekly({ videos, subs: new Map(), days: [], weeks: [], monday: '2026-12-14', nowIso: NOW });
   assert.deepEqual(picked, ['ok1']);
 });
+
+test('select: pickDaily backfill — დუბლიკატების გარეშე და არხის ლიმიტის დაცვით', () => {
+  const videos = [];
+  for (let i = 0; i < 12; i++) videos.push(vid({ id: 'm' + i, channelId: 'cm' + i, views: 20000, score: 90 - i }));
+  const picked = pickDaily({ videos, days: [], date: '2026-12-15', nowIso: NOW });
+  assert.equal(picked.length, 10);
+  assert.equal(new Set(picked).size, 10);
+});

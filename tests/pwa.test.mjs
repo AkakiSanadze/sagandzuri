@@ -79,3 +79,8 @@ test('how page: method copy matches current numbers', () => {
     assert.ok(app.includes(s), 'missing method copy: ' + s);
   }
 });
+
+test('politics filter: UI strings and isPolitics wiring present', () => {
+  const app = read('js/app.js');
+  for (const s of ['პოლიტიკის დამალვა', 'პოლიტიკის ჩვენება', 'v.isPolitics', 'sg.nopolitics']) assert.ok(app.includes(s), 'missing: ' + s);
+});

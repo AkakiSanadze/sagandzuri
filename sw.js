@@ -1,5 +1,5 @@
 'use strict';
-var VERSION = 'sagandzuri-v16';
+var VERSION = 'sagandzuri-v17';
 var SHELL = ['./', './index.html', './offline.html', './css/reset.css', './css/tokens.css', './css/style.css',
   './js/theme.js', './js/app.js', './manifest.json', './favicon/favicon-32x32.png', './favicon/icon-192.png', './favicon/icon-512.png'];
 

@@ -31,6 +31,11 @@
     bandFilterLabel: 'ნახვების დიაპაზონი',
     datePrefix: 'გამოქვეყნდა: ',
     pubPrefix: 'გამოქვეყნებულია: ',
+    polTag: 'პოლიტიკა',
+    polHide: 'პოლიტიკის დამალვა',
+    polShow: 'პოლიტიკის ჩვენება',
+    polHidden: 'დამალულია პოლიტიკური ვიდეო: ',
+    polEmpty: 'პოლიტიკის გარეშე ვიდეო არ დარჩა — გამორთე ფილტრი.',
   };
 
   var BANDS = { s: '10 ათასამდე', m: '10–50 ათასი', l: '50–200 ათასი', xl: '200 ათასზე მეტი' };
@@ -55,8 +60,10 @@
     index: new Map(),
     channels: new Map(),
     cats: new Map(),
-    archive: { cat: 'all', band: 'all', q: '' }
+    archive: { cat: 'all', band: 'all', q: '' },
+    politics: false
   };
+  try { state.politics = localStorage.getItem('sg.nopolitics') === '1'; } catch (e) {}
 
   function h(tag, props, kids) {
     var node = document.createElement(tag);
@@ -227,6 +234,7 @@
         h('div', { className: 'hero-meta' }, [
           h('span', { className: 'score-badge', text: COPY.score + ' ' + v.score }),
           h('span', { className: 'band-tag', text: bandLabel(v.views) }),
+          v.isPolitics ? h('span', { className: 'band-tag politics-tag', text: COPY.polTag }) : null,
           pair.btn,
           h('a', { className: 'btn-primary', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: COPY.watch, onclick: playOnClick(v) })
         ]),
@@ -253,6 +261,7 @@
         h('div', { className: 'mini-row' }, [
           h('span', { className: 'score-badge', text: COPY.score + ' ' + v.score }),
           h('span', { className: 'band-tag', text: bandLabel(v.views) }),
+          v.isPolitics ? h('span', { className: 'band-tag politics-tag', text: COPY.polTag }) : null,
           pair.btn
         ]),
         pair.why,
@@ -261,13 +270,36 @@
     ]);
   }
 
+  function politicsBar(hiddenCount) {
+    var bar = h('div', { className: 'politics-bar' });
+    bar.appendChild(h('button', {
+      type: 'button', className: 'chip-btn politics-toggle', 'aria-pressed': String(state.politics),
+      text: state.politics ? COPY.polShow : COPY.polHide,
+      onclick: function () { setPolitics(!state.politics); }
+    }));
+    if (state.politics) bar.appendChild(h('span', { className: 'politics-note', text: COPY.polHidden + hiddenCount }));
+    return bar;
+  }
+
+  function setPolitics(on) {
+    state.politics = !!on;
+    try { localStorage.setItem('sg.nopolitics', state.politics ? '1' : '0'); } catch (e) {}
+    var route = currentRoute();
+    if (route === 'home') renderHome();
+    else if (route === 'week') renderWeek();
+    else if (route === 'archive') renderArchive();
+  }
+
   function renderPicks(root, key, subText, ids) {
     root.replaceChildren();
     root.appendChild(h('h1', { className: 'view-title', text: TITLES[key] }));
     root.appendChild(h('p', { className: 'view-sub', text: subText }));
     var vids = (ids || []).map(function (id) { return state.index.get(id); }).filter(Boolean);
+    var hiddenCount = state.politics ? vids.filter(function (v) { return v.isPolitics; }).length : 0;
+    if (state.politics) vids = vids.filter(function (v) { return !v.isPolitics; });
+    root.appendChild(politicsBar(hiddenCount));
     if (!vids.length) {
-      root.appendChild(h('p', { className: 'empty', text: key === 'home' ? COPY.emptyDay : COPY.emptyWeek }));
+      root.appendChild(h('p', { className: 'empty', text: state.politics ? COPY.polEmpty : (key === 'home' ? COPY.emptyDay : COPY.emptyWeek) }));
       return;
     }
     root.appendChild(heroCard(vids[0]));
@@ -301,6 +333,7 @@
     var cat = state.archive.cat;
     return (state.snapshot.videos || [])
       .filter(function (v) { return v.isGem; })
+      .filter(function (v) { return !(state.politics && v.isPolitics); })
       .filter(function (v) { return cat === 'all' || v.category === cat; })
       .filter(function (v) { return state.archive.band === 'all' || bandOf(v.views) === state.archive.band; })
       .filter(function (v) { return !q || (v.title + ' ' + channelTitle(v)).toLowerCase().indexOf(q) !== -1; })
@@ -317,7 +350,7 @@
         h('span', { className: 'score-badge', text: String(v.score), title: COPY.score + ' ' + v.score, 'aria-label': COPY.score + ' ' + v.score }),
         h('span', { className: 'catalog-main' }, [
           h('a', { className: 'catalog-title', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) }),
-          h('span', { className: 'catalog-meta', text: channelTitle(v) + ' · ' + categoryLabel(v.category) + ' · ' + bandLabel(v.views) + ' · ' + fmtAgo(v.published) })
+          h('span', { className: 'catalog-meta', text: channelTitle(v) + ' · ' + categoryLabel(v.category) + ' · ' + bandLabel(v.views) + ' · ' + fmtAgo(v.published) + (v.isPolitics ? ' · ' + COPY.polTag : '') })
         ])
       ]));
     });
@@ -334,11 +367,13 @@
       root.appendChild(h('h2', { className: 'section-title', text: COPY.prevDays }));
       var wrap = h('div', { className: 'days' });
       days.forEach(function (d) {
+        var dayVids = (d.videoIds || []).map(function (id) { return state.index.get(id); }).filter(Boolean);
+        if (state.politics) dayVids = dayVids.filter(function (v) { return !v.isPolitics; });
         var det = h('details', { className: 'day' }, [
-          h('summary', { text: fmtDate(d.date) + ' · ' + (d.videoIds || []).length })
+          h('summary', { text: fmtDate(d.date) + ' · ' + dayVids.length })
         ]);
         var ol = h('ol', { className: 'day-list' });
-        (d.videoIds || []).map(function (id) { return state.index.get(id); }).filter(Boolean).forEach(function (v) {
+        dayVids.forEach(function (v) {
           ol.appendChild(h('li', {}, [
             h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) }),
             h('span', { className: 'muted', text: ' — ' + channelTitle(v) + ' · ' + v.score })
@@ -351,6 +386,8 @@
     }
 
     root.appendChild(h('h2', { className: 'section-title', text: COPY.catalog }));
+    var polGems = (state.snapshot.videos || []).filter(function (v) { return v.isGem && v.isPolitics; }).length;
+    root.appendChild(politicsBar(polGems));
     var chips = h('div', { className: 'chips', role: 'group', 'aria-label': 'თემა' });
     var listBox = h('div', { className: 'catalog-box' });
     var defs = [['all', COPY.all]].concat(Array.from(state.cats.entries()));
@@ -435,6 +472,9 @@
     root.appendChild(p('დღის ათეული ნიშნავს დღეს შერჩეულს და არა დღეს გამოქვეყნებულს. არხების უმეტესობა იშვიათად აქვეყნებს და RSS-ში ბოლო 15 ვიდეო ჩანს — ხშირად რამდენიმე თვის ან წლის. ამიტომ ჯერ ახლები ირჩევა, ხოლო როცა ახლები აღარ ჰყოფნის — ძველი საუკეთესოები.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'სად ვუყუროთ' }));
     root.appendChild(p('ვიდეო იხსნება აქ, ჩაშენებული YouTube-ის პლეერით — ის იტვირთება მხოლოდ თქვენი დაჭერის შემდეგ.', 'how-block'));
+    root.appendChild(h('h2', { className: 'section-title', text: 'პოლიტიკის ფილტრი' }));
+    root.appendChild(p('პოლიტიკური თემატიკის ვიდეოები ავტომატურად მოინიშნება სათაურისა და არხის სახელის სიტყვებით (მაგ. „არჩევნები“, „პარლამენტი“, „პოლიტიკა“) და რამდენიმე არხის სიით. წესები ღიად წერია რეპოში და შეცდომა შესაძლებელია — ამიტომ ნიშანი მხოლოდ დამხმარეა.', 'how-block'));
+    root.appendChild(p('გინდა თუ არა პოლიტიკის ნახვა, თავად გადაწყვიტე: „პოლიტიკის დამალვა“ ღილაკი მალავს მათ დღის ათეულში, კვირის ოცეულსა და არქივში; არჩევანი ბრაუზერშივე ინახება.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'რატომ არა ნახვები?' }));
     root.appendChild(p('ნახვების რაოდენობა არ ნიშნავს ხარისხს — ის მხოლოდ იმას ნიშნავს, რომ ბევრმა ნახა. ჩვენ ვაფასებთ იმას, რამდენად დააფასეს ვიდეო მაყურებლებმა, და თითოეულ დიაპაზონში საუკეთესოს ვარჩევთ.', 'how-block'));
     root.appendChild(p('განახლდა: ' + fmtDate(state.snapshot.generatedAt ? tbilisiDay(state.snapshot.generatedAt) : todayStr()), 'muted'));

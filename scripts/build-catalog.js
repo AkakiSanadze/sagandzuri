@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { parseFeed } = require('../lib/feed');
 const { mergeSnapshot } = require('../lib/snapshot');
+const { loadRules } = require('../lib/politics');
 
 const ROOT = path.resolve(__dirname, '..');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
@@ -66,7 +67,7 @@ async function main() {
   });
 
   const nowIso = new Date().toISOString();
-  const snap = mergeSnapshot(prev, feeds, cfg, nowIso);
+  const snap = mergeSnapshot(prev, feeds, cfg, nowIso, loadRules());
 
   const referenced = new Set();
   snap.days.slice(-30).forEach((d) => d.videoIds.forEach((id) => referenced.add(id)));
@@ -87,6 +88,7 @@ async function main() {
     generatedAt: snap.generatedAt,
     videos: snap.videos.length,
     gems: snap.videos.filter((v) => v.isGem).length,
+    politics: snap.videos.filter((v) => v.isPolitics).length,
     days: snap.days.length,
     today: today && today.date,
     todayIds: today && today.videoIds,

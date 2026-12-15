@@ -53,6 +53,11 @@ test('export: bandOf საზღვრები', () => {
   assert.equal(bandOf(200001), 'xl');
 });
 
+test('export: bandOf არის იგივე ფუნქცია რაც lib/select-ში', () => {
+  const select = require('../lib/select');
+  assert.strictEqual(bandOf, select.bandOf);
+});
+
 test('export: ჩაწერილი data/today.json და data/week.json snapshot-ს ემთხვევა', () => {
   const snap = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/snapshot.json'), 'utf8'));
   const today = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/today.json'), 'utf8'));

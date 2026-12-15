@@ -39,14 +39,27 @@ async function fetchFeed(channelId) {
   return { failed: true, error: String(lastErr && lastErr.message) };
 }
 
+const THUMB_QUALITIES = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault'];
+
 async function downloadThumb(id) {
   const dest = path.join(THUMBS_DIR, id + '.jpg');
   if (fs.existsSync(dest)) return;
-  const res = await fetch('https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/mqdefault.jpg', {
-    headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000)
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+  let lastErr = null;
+  for (const q of THUMB_QUALITIES) {
+    try {
+      const res = await fetch('https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/' + q + '.jpg', {
+        headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000)
+      });
+      if (!res.ok) { lastErr = new Error(q + ' HTTP ' + res.status); continue; }
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length < 6000) { lastErr = new Error(q + ' too small'); continue; }
+      fs.writeFileSync(dest, buf);
+      return;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('no thumbnail');
 }
 
 async function main() {
@@ -73,9 +86,15 @@ async function main() {
   snap.days.slice(-30).forEach((d) => d.videoIds.forEach((id) => referenced.add(id)));
   snap.weeks.slice(-1).forEach((w) => w.videoIds.forEach((id) => referenced.add(id)));
   if (!fs.existsSync(THUMBS_DIR)) fs.mkdirSync(THUMBS_DIR, { recursive: true });
-  for (const id of referenced) {
-    try { await downloadThumb(id); } catch (e) { console.warn('THUMB_FAIL', id, e.message); }
+  if (process.env.REFRESH_THUMBS === '1') {
+    for (const id of referenced) {
+      const f = path.join(THUMBS_DIR, id + '.jpg');
+      if (fs.existsSync(f)) fs.unlinkSync(f);
+    }
   }
+  await mapLimit([...referenced], 6, async (id) => {
+    try { await downloadThumb(id); } catch (e) { console.warn('THUMB_FAIL', id, e.message); }
+  });
   for (const f of fs.readdirSync(THUMBS_DIR)) {
     if (!f.endsWith('.jpg')) continue;
     if (!referenced.has(f.slice(0, -4))) fs.unlinkSync(path.join(THUMBS_DIR, f));

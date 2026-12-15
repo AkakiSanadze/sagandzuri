@@ -106,18 +106,19 @@
     return h('article', { className: 'card-hero' }, [
       h('div', { className: 'hero-media' }, [
         h('img', { className: 'hero-img', src: 'img/thumbs/' + encodeURIComponent(v.id) + '.jpg', alt: '', width: '480', height: '360', loading: 'eager', decoding: 'async' }),
-        h('div', { className: 'hero-body' }, [
-          h('p', { className: 'hero-kicker', text: '\u2116' + '1 \u00b7 ' + categoryLabel(v.category) + ' \u00b7 ' + channelTitle(v) }),
-          h('h2', { className: 'hero-title' }, [
-            h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title })
-          ]),
-          h('div', { className: 'hero-meta' }, [
-            h('span', { className: 'score-badge', text: COPY.score + ' ' + v.score }),
-            pair.btn,
-            h('a', { className: 'btn-primary', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: COPY.watch })
-          ]),
-          pair.why
-        ])
+        h('span', { className: 'hero-no', text: '\u2116' + '1' })
+      ]),
+      h('div', { className: 'hero-body' }, [
+        h('p', { className: 'hero-kicker', text: categoryLabel(v.category) + ' \u00b7 ' + channelTitle(v) }),
+        h('h2', { className: 'hero-title' }, [
+          h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title })
+        ]),
+        h('div', { className: 'hero-meta' }, [
+          h('span', { className: 'score-badge', text: COPY.score + ' ' + v.score }),
+          pair.btn,
+          h('a', { className: 'btn-primary', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: COPY.watch })
+        ]),
+        pair.why
       ])
     ]);
   }

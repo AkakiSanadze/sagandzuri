@@ -8,7 +8,6 @@
   --shadow:0 18px 40px -22px rgba(0,0,0,.85);
   --font-sans:system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Georgian', 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', emoji, sans-serif;
   --font-display:'Noto Serif Georgian', Georgia, 'Times New Roman', 'Noto Sans Georgian', serif;
-  --hero-text:#f5ecdc; --hero-muted:#cbb9a0; --hero-gold:#f0bd69;
 }
 [data-theme="light"]{
   /* cream playbill */

@@ -1,6 +1,6 @@
 'use strict';
 var VERSION = 'sagandzuri-v19';
-var SHELL = ['./', './index.html', './offline.html', './css/reset.css', './css/tokens.css', './css/style.css',
+var SHELL = ['./', './index.html', './offline.html', './css/reset.css', './css/tokens.css', './css/page.css', './css/style.css',
   './js/theme.js', './js/app.js', './manifest.json', './favicon/favicon-32x32.png', './favicon/icon-192.png', './favicon/icon-512.png'];
 
 self.addEventListener('install', function (event) {
@@ -45,7 +45,9 @@ self.addEventListener('fetch', function (event) {
     return res;
   }).catch(function () {
     return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      return hit || caches.match('./offline.html');
+      if (hit) return hit;
+      if (req.mode === 'navigate') return caches.match('./offline.html');
+      return new Response('', { status: 503, statusText: 'Offline' });
     });
   }));
 });

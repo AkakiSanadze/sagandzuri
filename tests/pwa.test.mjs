@@ -107,3 +107,16 @@ test('app.js: politicsBar is rendered only in archive, not in renderPicks', () =
   assert.ok(m, 'renderPicks not found');
   assert.equal(m[0].includes('politicsBar('), false, 'renderPicks should not render politicsBar');
 });
+
+test('offline: sw.js caches page.css, limits offline.html to navigations, and offline/404 sync tokens version', () => {
+  const sw = read('sw.js');
+  const off = read('offline.html');
+  const p404 = read('404.html');
+  const idx = read('index.html');
+  assert.ok(sw.includes("'./css/page.css'"), 'sw.js SHELL must include ./css/page.css');
+  assert.ok(sw.includes("req.mode === 'navigate'"), 'sw.js must only fall back to offline.html on navigate requests');
+  assert.equal(off.includes('გახსოვს'), false, 'offline.html must not contain typo "გახსოვს"');
+  const tokV = (idx.match(/css\/tokens\.css\?v=(\d+)/) || [])[1];
+  assert.ok(off.includes('css/tokens.css?v=' + tokV), 'offline.html tokens.css version mismatch');
+  assert.ok(p404.includes('css/tokens.css?v=' + tokV), '404.html tokens.css version mismatch');
+});

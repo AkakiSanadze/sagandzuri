@@ -7,7 +7,7 @@ const NOW = '2026-12-15T08:00:00.000Z';
 function vid(over) {
   return Object.assign({
     id: 'v1', channelId: 'c1', title: 't', published: '2026-12-01T00:00:00.000Z',
-    views: 1000, likes: 60, score: 70, isShort: false
+    views: 5000, likes: 60, score: 70, isShort: false
   }, over || {});
 }
 
@@ -77,21 +77,14 @@ test('select: pickDaily — თანმიმდევრობა შედე
   assert.deepEqual(p1, ['b', 'c', 'a']);
   assert.deepEqual(p2, p1);
 });
-test('select: pickDaily — ზღვარი ეტაპობრივად იხსნება 20→10→5, თუ ათეული ვერ ივსება', () => {
+test('select: pickDaily — 50 მოწონებაზე ნაკლები ვიდეოები აღარ ირჩევა', () => {
   const videos = [
-    vid({ id: 'a', channelId: 'c1', score: 90, likes: 20 }),
+    vid({ id: 'a', channelId: 'c1', score: 90, likes: 49 }),
     vid({ id: 'b', channelId: 'c2', score: 85, likes: 20 }),
-    vid({ id: 'c', channelId: 'c3', score: 80, likes: 20 }),
-    vid({ id: 'd', channelId: 'c4', score: 70, likes: 8 }),
-    vid({ id: 'e', channelId: 'c5', score: 60, likes: 8 }),
-    vid({ id: 'f', channelId: 'c6', score: 50, likes: 8 }),
-    vid({ id: 'g', channelId: 'c7', score: 45, likes: 5 }),
-    vid({ id: 'h', channelId: 'c8', score: 40, likes: 5 }),
-    vid({ id: 'i', channelId: 'c9', score: 35, likes: 5 }),
-    vid({ id: 'j', channelId: 'c10', score: 30, likes: 4 })
+    vid({ id: 'c', channelId: 'c3', score: 80, likes: 8 })
   ];
   const picked = pickDaily({ videos, subs: new Map(), days: [], date: '2026-12-15', nowIso: NOW });
-  assert.deepEqual(picked, ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']);
+  assert.deepEqual(picked, []);
 });
 test('select: თბილისის დღე UTC+4-ზე', () => {
   assert.equal(tbilisiDay('2026-12-15T21:00:00.000Z'), '2026-12-16');
@@ -137,7 +130,7 @@ test('select: pickDaily — შემადგენლობა 5+3+2 დია
   const videos = [];
   let n = 0;
   const mk = (views, score) => { n++; return vid({ id: 'v' + n, channelId: 'c' + n, views, score }); };
-  for (let i = 0; i < 7; i++) videos.push(mk(1000 + i, 90 - i));
+  for (let i = 0; i < 7; i++) videos.push(mk(5000 + i, 90 - i));
   for (let i = 0; i < 5; i++) videos.push(mk(20000 + i, 80 - i));
   for (let i = 0; i < 4; i++) videos.push(mk(80000 + i, 70 - i));
   for (let i = 0; i < 2; i++) videos.push(mk(300000 + i, 85 - i));
@@ -161,33 +154,36 @@ test('select: pickDaily — ერთი არხი მხოლოდ ერ�
   assert.ok(picked.includes('a'));
   assert.ok(picked.includes('c'));
 });
-test('select: pickDaily — l დიაპაზონს 30-დღიანი შესვენება აქვს, s-ს 60-დღიანი', () => {
+test('select: pickDaily — 30-დღიანი შესვენება: 40 დღის წინ ნაჩვენები ბრუნდება, 20 დღის — არა', () => {
   const videos = [
     vid({ id: 'ls', channelId: 'c1', views: 80000, score: 90 }),
-    vid({ id: 'ss', channelId: 'c2', views: 5000, score: 90 })
+    vid({ id: 'ss', channelId: 'c2', views: 5000, score: 90 }),
+    vid({ id: 'recent', channelId: 'c3', views: 5000, score: 91 })
   ];
-  const days = [{ date: '2026-11-05', videoIds: ['ls', 'ss'] }];
+  const days = [{ date: '2026-11-05', videoIds: ['ls', 'ss'] }, { date: '2026-11-25', videoIds: ['recent'] }];
   const picked = pickDaily({ videos, subs: new Map(), days, date: '2026-12-15', nowIso: NOW });
   assert.ok(picked.includes('ls'));
-  assert.equal(picked.includes('ss'), false);
+  assert.ok(picked.includes('ss'));
+  assert.equal(picked.includes('recent'), false);
 });
-test('select: pickDaily — ზღვრის დაწევა დიაპაზონშივე მუშაობს (m: 3, მხოლოდ 2 აქვს 20 მოწონება)', () => {
+test('select: pickDaily — მკაცრი ზღვრები: 2000 ნახვა და 50 მოწონება', () => {
   const videos = [
-    vid({ id: 's1', channelId: 'cs1', views: 500, score: 90 }),
-    vid({ id: 'm1', channelId: 'c1', views: 20000, likes: 30, score: 80 }),
-    vid({ id: 'm2', channelId: 'c2', views: 21000, likes: 25, score: 75 }),
-    vid({ id: 'm3', channelId: 'c3', views: 22000, likes: 8, score: 70 }),
-    vid({ id: 'l1', channelId: 'c4', views: 80000, likes: 40, score: 60 })
+    vid({ id: 'ok_likes', channelId: 'c1', views: 2000, likes: 50, score: 70 }),
+    vid({ id: 'low_likes', channelId: 'c2', views: 9000, likes: 49, score: 95 }),
+    vid({ id: 'low_views', channelId: 'c3', views: 1999, likes: 100, score: 95 }),
+    vid({ id: 'ok_big', channelId: 'c4', views: 25000, likes: 50, score: 60 })
   ];
   const picked = pickDaily({ videos, subs: new Map(), days: [], date: '2026-12-15', nowIso: NOW });
-  assert.ok(picked.includes('m1') && picked.includes('m2') && picked.includes('m3'));
-  assert.ok(picked.includes('l1'));
+  assert.ok(picked.includes('ok_likes'));
+  assert.ok(picked.includes('ok_big'));
+  assert.equal(picked.includes('low_likes'), false);
+  assert.equal(picked.includes('low_views'), false);
 });
 test('select: pickWeekly — შემადგენლობა 8+6+4+2, xl კვირაში ხვდება', () => {
   const videos = [];
   let n = 0;
   const mk = (views, score) => { n++; return vid({ id: 'v' + n, channelId: 'c' + n, views, score }); };
-  for (let i = 0; i < 10; i++) videos.push(mk(1000 + i, 90 - i));
+  for (let i = 0; i < 10; i++) videos.push(mk(5000 + i, 90 - i));
   for (let i = 0; i < 8; i++) videos.push(mk(20000 + i, 80 - i));
   for (let i = 0; i < 6; i++) videos.push(mk(80000 + i, 70 - i));
   for (let i = 0; i < 3; i++) videos.push(mk(300000 + i, 60 - i));

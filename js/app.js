@@ -29,6 +29,8 @@
     bandAll: 'ყველა დიაპაზონი',
     bandPrefix: 'დიაპაზონი: ',
     bandFilterLabel: 'ნახვების დიაპაზონი',
+    datePrefix: 'გამოქვეყნდა: ',
+    pubPrefix: 'გამოქვეყნებულია: ',
   };
 
   var BANDS = { s: '10 ათასამდე', m: '10–50 ათასი', l: '50–200 ათასი', xl: '200 ათასზე მეტი' };
@@ -40,6 +42,13 @@
     return 'xl';
   }
   function bandLabel(views) { return BANDS[bandOf(views)]; }
+  function fmtAgo(iso) {
+    var days = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86400000));
+    if (days < 1) return 'დღეს';
+    if (days < 30) return days + ' დღის წინ';
+    if (days < 365) return Math.max(1, Math.round(days / 30)) + ' თვის წინ';
+    return Math.max(1, Math.round(days / 365)) + ' წლის წინ';
+  }
 
   var state = {
     snapshot: null,
@@ -105,6 +114,7 @@
       h('p', { text: 'მოწონების პროპორცია: ' + Math.round((v.ratioScore || 0) * 100) + '% (წონა 80%)' }),
       h('p', { text: 'სანდოობა: ' + Math.round((v.confidenceScore || 0) * 100) + '% (წონა 20%)' }),
       h('p', { text: COPY.bandPrefix + bandLabel(v.views) }),
+      h('p', { text: COPY.pubPrefix + fmtDate(tbilisiDay(v.published)) + ' (' + fmtAgo(v.published) + ')' }),
       h('p', { className: 'muted', text: fmtNum(v.likes) + ' მოწონება · ' + fmtNum(v.views) + ' ნახვა' })
     ]);
     var whyBtn = h('button', {
@@ -210,6 +220,7 @@
       ]),
       h('div', { className: 'hero-body' }, [
         h('p', { className: 'hero-kicker', text: categoryLabel(v.category) + ' \u00b7 ' + channelTitle(v) }),
+        h('p', { className: 'card-date', text: COPY.datePrefix + fmtAgo(v.published) }),
         h('h2', { className: 'hero-title' }, [
           h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) })
         ]),
@@ -238,6 +249,7 @@
           h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) })
         ]),
         h('p', { className: 'card-channel', text: channelTitle(v) }),
+        h('p', { className: 'card-date', text: COPY.datePrefix + fmtAgo(v.published) }),
         h('div', { className: 'mini-row' }, [
           h('span', { className: 'score-badge', text: COPY.score + ' ' + v.score }),
           h('span', { className: 'band-tag', text: bandLabel(v.views) }),
@@ -305,7 +317,7 @@
         h('span', { className: 'score-badge', text: String(v.score), title: COPY.score + ' ' + v.score, 'aria-label': COPY.score + ' ' + v.score }),
         h('span', { className: 'catalog-main' }, [
           h('a', { className: 'catalog-title', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) }),
-          h('span', { className: 'catalog-meta', text: channelTitle(v) + ' · ' + categoryLabel(v.category) + ' · ' + bandLabel(v.views) })
+          h('span', { className: 'catalog-meta', text: channelTitle(v) + ' · ' + categoryLabel(v.category) + ' · ' + bandLabel(v.views) + ' · ' + fmtAgo(v.published) })
         ])
       ]));
     });
@@ -411,9 +423,12 @@
     root.appendChild(h('h2', { className: 'section-title', text: 'როგორ ნაწილდება' }));
     root.appendChild(p('ყოველ დღეს ირჩევა ათი საუკეთესო ვიდეო — ერთი არხიდან მაქსიმუმ ერთი. ვიდეოები ერთმანეთს მხოლოდ თავისი ნახვების დიაპაზონში ეჯიბრებიან: 5 ადგილი — 10 ათასამდე ვიდეოებს, 3 — 10–50 ათასს, 2 — 50–200 ათასს. ნაჩვენები ვიდეო 60 დღის განმავლობაში აღარ ბრუნდება ათეულში (50 ათასზე მეტიანებისთვის — 30 დღე).', 'how-block'));
     root.appendChild(p('ორშაბათს ირჩევა კვირის ოცი რჩეული: 8 — 10 ათასამდე, 6 — 10–50 ათასი, 4 — 50–200 ათასი და 2 — 200 ათასზე მეტი ნახვის ვიდეო. კვირის ოცეულში ვიდეო 14 დღის განმავლობაში აღარ მეორდება.', 'how-block'));
+    root.appendChild(p('ახალი ვიდეოებს უპირატესობა ენიჭება: ჯერ ბოლო 30 დღის ვიდეოებიდან ირჩევს, თუ არ ჰყოფნის — 90 დღის, მერე 180 დღის, და მხოლოდ შემდეგ უფროსებიდან.', 'how-block'));
     root.appendChild(p('არქივი ინახავს ყველა დღის ათეულსა და კვირის ოცეულს.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'რატომ დიაპაზონებად?' }));
     root.appendChild(p('მასობრივ ვიდეოს ნაკლებად აჭერენ ლაიქს, ამიტომ ერთ საერთო სიაში პატარა ვიდეო ყოველთვის იმარჯვებდა. დიაპაზონებად შედარება ორივეს აძლევს თანაბარ შანსს: დამალულ საგანძურსაც და დიდი არხის საუკეთესო ვიდეოსაც.', 'how-block'));
+    root.appendChild(h('h2', { className: 'section-title', text: 'რატომ არის ძველი ვიდეოებიც?' }));
+    root.appendChild(p('დღის ათეული ნიშნავს დღეს შერჩეულს და არა დღეს გამოქვეყნებულს. არხების უმეტესობა იშვიათად აქვეყნებს და RSS-ში ბოლო 15 ვიდეო ჩანს — ხშირად რამდენიმე თვის ან წლის. ამიტომ ჯერ ახლები ირჩევა, ხოლო როცა ახლები აღარ ჰყოფნის — ძველი საუკეთესოები.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'სად ვუყუროთ' }));
     root.appendChild(p('ვიდეო იხსნება აქ, ჩაშენებული YouTube-ის პლეერით — ის იტვირთება მხოლოდ თქვენი დაჭერის შემდეგ.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'რატომ არა ნახვები?' }));

@@ -197,3 +197,29 @@ test('select: pickWeekly — შემადგენლობა 8+6+4+2, xl �
   picked.forEach((id) => { cnt[bandOf(videos.find((x) => x.id === id).views)]++; });
   assert.deepEqual(cnt, { s: 8, m: 6, l: 4, xl: 2 });
 });
+
+test('select: pickDaily — ახალ ვიდეოებს უპირატესობა ენიჭება ძველ, მაღალქულიან ვიდეობთან შედარებით', () => {
+  const videos = [
+    vid({ id: 'fresh1', channelId: 'cf1', views: 5000, score: 60, published: '2026-12-10T08:00:00.000Z' }),
+    vid({ id: 'fresh2', channelId: 'cf2', views: 5000, score: 55, published: '2026-12-08T08:00:00.000Z' }),
+    vid({ id: 'old1', channelId: 'co1', views: 5000, score: 95, published: '2026-06-01T08:00:00.000Z' }),
+    vid({ id: 'old2', channelId: 'co2', views: 5000, score: 94, published: '2026-06-01T08:00:00.000Z' }),
+    vid({ id: 'old3', channelId: 'co3', views: 5000, score: 93, published: '2026-06-01T08:00:00.000Z' }),
+    vid({ id: 'old4', channelId: 'co4', views: 5000, score: 92, published: '2026-06-01T08:00:00.000Z' }),
+    vid({ id: 'old5', channelId: 'co5', views: 5000, score: 91, published: '2026-06-01T08:00:00.000Z' })
+  ];
+  const picked = pickDaily({ videos, subs: new Map(), days: [], date: '2026-12-15', nowIso: NOW });
+  assert.deepEqual(picked.slice(0, 2), ['fresh1', 'fresh2']);
+  assert.deepEqual(picked.slice(2), ['old1', 'old2', 'old3', 'old4', 'old5']);
+});
+test('select: pickWeekly — ბოლო 30 დღის ვიდეოები პირველ რიგში ხვდება', () => {
+  const videos = [];
+  let n = 0;
+  const mk = (published, score) => { n++; return vid({ id: 'w' + n, channelId: 'c' + n, views: 5000, score, published }); };
+  for (let i = 0; i < 2; i++) videos.push(mk('2026-12-01T08:00:00.000Z', 50 - i));
+  for (let i = 0; i < 10; i++) videos.push(mk('2026-01-15T08:00:00.000Z', 90 - i));
+  const picked = pickWeekly({ videos, subs: new Map(), days: [], weeks: [], monday: '2026-12-14', nowIso: NOW });
+  assert.equal(picked.length, 12);
+  assert.deepEqual(picked.slice(0, 2), ['w1', 'w2']);
+  assert.ok(picked.includes('w3'));
+});

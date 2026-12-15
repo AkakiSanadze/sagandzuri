@@ -23,7 +23,7 @@ function entry(id, over) {
   }, over || {});
 }
 
-test('snapshot: ახალი ვიდეოები და დღის ხუთეული ემატება, ქულა ითვლება', () => {
+test('snapshot: ახალი ვიდეოები და დღის ათეული ემატება, ქულა ითვლება', () => {
   const feeds = new Map(CFG5.channels.map((c, i) => [c.id, { entries: [entry('v' + (i + 1), { views: 1000 + i * 100, likes: 60 + i })] }]));
   const snap = mergeSnapshot(null, feeds, CFG5, NOW);
   assert.equal(snap.videos.length, 5);
@@ -42,7 +42,7 @@ test('snapshot: ჩავარდნილი feed ძველ ვიდეო
   assert.ok(second.videos.some((v) => v.id === 'v1'));
   assert.ok(second.videos.some((v) => v.id === 'v9'));
 });
-test('snapshot: სტატისტიკა ახლდება, firstSeen უცვლელია, იმავე დღის ხუთეული ორჯერ არ ემატება', () => {
+test('snapshot: სტატისტიკა ახლდება, firstSeen უცვლელია, იმავე დღის ათეული ორჯერ არ ემატება', () => {
   const feeds = new Map([['c1', { entries: [entry('v1'), entry('v2'), entry('v3'), entry('v4'), entry('v5')] }]]);
   const first = mergeSnapshot(null, feeds, CFG2, '2026-12-15T06:00:00.000Z');
   const again = mergeSnapshot(first, new Map([['c1', { entries: [entry('v1', { views: 1200, likes: 70 })] }]]), CFG2, '2026-12-15T10:00:00.000Z');

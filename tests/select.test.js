@@ -39,7 +39,7 @@ test('select: gem — ასაკი მინიმუმ 72 საათი',
   assert.equal(isGem(vid({ published: '2026-12-12T08:00:00.000Z' }), 100000, NOW), true);
   assert.equal(isGem(vid({ published: '2026-12-12T08:00:01.000Z' }), 100000, NOW), false);
 });
-test('select: pickDaily — ხუთეული, ერთი ვიდეო არხზე, გამორიცხული ბოლო 60 დღე', () => {
+test('select: pickDaily — ათეული, ერთი ვიდეო არხზე, გამორიცხული ბოლო 60 დღე', () => {
   const days = [{ date: '2026-12-10', videoIds: ['v1'] }];
   const videos = [
     vid({ id: 'v1', channelId: 'c1', score: 90 }),
@@ -48,10 +48,17 @@ test('select: pickDaily — ხუთეული, ერთი ვიდეო 
     vid({ id: 'v4', channelId: 'c2', score: 70 }),
     vid({ id: 'v5', channelId: 'c3', score: 60 }),
     vid({ id: 'v6', channelId: 'c4', score: 50 }),
-    vid({ id: 'v7', channelId: 'c5', score: 40 })
+    vid({ id: 'v7', channelId: 'c5', score: 40 }),
+    vid({ id: 'v8', channelId: 'c6', score: 38 }),
+    vid({ id: 'v9', channelId: 'c7', score: 36 }),
+    vid({ id: 'v10', channelId: 'c8', score: 34 }),
+    vid({ id: 'v11', channelId: 'c9', score: 32 }),
+    vid({ id: 'v12', channelId: 'c10', score: 30 }),
+    vid({ id: 'v13', channelId: 'c11', score: 28 })
   ];
   const picked = pickDaily({ videos, subs: new Map(), days, date: '2026-12-15', nowIso: NOW });
-  assert.deepEqual(picked, ['v2', 'v4', 'v5', 'v6', 'v7']);
+  assert.deepEqual(picked, ['v2', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12']);
+  assert.equal(picked.length, 10);
 });
 test('select: pickDaily — 60 დღეზე ძველი ჩვენება ხელს არ უშლის', () => {
   const days = [{ date: '2026-10-01', videoIds: ['v1'] }];
@@ -70,17 +77,21 @@ test('select: pickDaily — თანმიმდევრობა შედე
   assert.deepEqual(p1, ['b', 'c', 'a']);
   assert.deepEqual(p2, p1);
 });
-test('select: pickDaily — თუ 20-მოწონებიანები ცოტაა, ზღვარი იხსნება 5-მდე', () => {
+test('select: pickDaily — ზღვარი ეტაპობრივად იხსნება 20→10→5, თუ ათეული ვერ ივსება', () => {
   const videos = [
     vid({ id: 'a', channelId: 'c1', score: 90, likes: 20 }),
     vid({ id: 'b', channelId: 'c2', score: 85, likes: 20 }),
     vid({ id: 'c', channelId: 'c3', score: 80, likes: 20 }),
     vid({ id: 'd', channelId: 'c4', score: 70, likes: 8 }),
     vid({ id: 'e', channelId: 'c5', score: 60, likes: 8 }),
-    vid({ id: 'f', channelId: 'c6', score: 50, likes: 4 })
+    vid({ id: 'f', channelId: 'c6', score: 50, likes: 8 }),
+    vid({ id: 'g', channelId: 'c7', score: 45, likes: 5 }),
+    vid({ id: 'h', channelId: 'c8', score: 40, likes: 5 }),
+    vid({ id: 'i', channelId: 'c9', score: 35, likes: 5 }),
+    vid({ id: 'j', channelId: 'c10', score: 30, likes: 4 })
   ];
   const picked = pickDaily({ videos, subs: new Map(), days: [], date: '2026-12-15', nowIso: NOW });
-  assert.deepEqual(picked, ['a', 'b', 'c', 'd', 'e']);
+  assert.deepEqual(picked, ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']);
 });
 test('select: თბილისის დღე UTC+4-ზე', () => {
   assert.equal(tbilisiDay('2026-12-15T21:00:00.000Z'), '2026-12-16');
@@ -92,7 +103,7 @@ test('select: კვირის ორშაბათი', () => {
   assert.equal(tbilisiMonday('2026-12-15'), '2026-12-14');
   assert.equal(tbilisiMonday('2026-12-20'), '2026-12-14');
 });
-test('select: pickWeekly — გამორიცხავს ბოლო 14 დღის ხუთეულს, იცავს არხის ლიმიტს', () => {
+test('select: pickWeekly — გამორიცხავს ბოლო 14 დღის ათეულს, იცავს არხის ლიმიტს', () => {
   const days = [{ date: '2026-12-10', videoIds: ['v1'] }, { date: '2026-11-20', videoIds: ['v2'] }];
   const videos = [
     vid({ id: 'v1', channelId: 'c1', score: 90 }),
@@ -102,4 +113,13 @@ test('select: pickWeekly — გამორიცხავს ბოლო 14 �
   ];
   const picked = pickWeekly({ videos, subs: new Map(), days, weeks: [], monday: '2026-12-14', nowIso: NOW });
   assert.deepEqual(picked, ['v2', 'v3']);
+});
+
+test('select: pickWeekly — ოცეული, ერთი ვიდეო არხზე', () => {
+  const videos = [];
+  for (let i = 0; i < 24; i++) videos.push(vid({ id: 'w' + i, channelId: 'c' + i, score: 90 - i }));
+  const picked = pickWeekly({ videos, subs: new Map(), days: [], weeks: [], monday: '2026-12-14', nowIso: NOW });
+  assert.equal(picked.length, 20);
+  assert.equal(picked[0], 'w0');
+  assert.equal(picked[19], 'w19');
 });

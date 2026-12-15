@@ -12,13 +12,16 @@ import os
 import re
 import sys
 import urllib.request
-import urllib.parse
 from datetime import datetime, timezone, timedelta
 
 SITE = 'https://sagandzuri.vercel.app'
 REPO = os.path.expanduser('~/Desktop/sagandzuri')
 ENV_FILE = os.path.expanduser('~/.hermes/.env')
 MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი']
+MONTHS_FROM = [
+    'იანვრიდან', 'თებერვლიდან', 'მარტიდან', 'აპრილიდან', 'მაისიდან', 'ივნისიდან',
+    'ივლისიდან', 'აგვისტოდან', 'სექტემბრიდან', 'ოქტომბრიდან', 'ნოემბრიდან', 'დეკემბრიდან'
+]
 TBILISI = timezone(timedelta(hours=4))
 
 
@@ -56,6 +59,11 @@ def fmt_day(iso_date):
     return str(int(d)) + ' ' + MONTHS[int(m) - 1]
 
 
+def fmt_day_from(iso_date):
+    y, m, d = iso_date.split('-')
+    return str(int(d)) + ' ' + MONTHS_FROM[int(m) - 1]
+
+
 def cut(s, n):
     s = ' '.join(str(s or '').split())
     return s if len(s) <= n else s[:n - 1].rstrip() + '…'
@@ -76,7 +84,6 @@ def item_lines(items, limit=80):
 
 def build_messages():
     today = fetch_json('today.json')
-    week = fetch_json('week.json')
     msgs = []
     day_head = '📦 საგანძური — დღის ათეული'
     if today.get('date'):
@@ -84,9 +91,10 @@ def build_messages():
     msgs.append(day_head + '\n\n' + item_lines(today.get('items', [])) + '\n\nსრული ათეული და პლეერი: ' + SITE + '/')
     now = datetime.now(TBILISI)
     if now.weekday() == 0 or '--week' in sys.argv:
+        week = fetch_json('week.json')
         wk_head = '🏆 საგანძური — კვირის ოცეული'
         if week.get('weekStart'):
-            wk_head += ' · ' + fmt_day(week['weekStart']) + 'დან'
+            wk_head += ' · ' + fmt_day_from(week['weekStart'])
         msgs.append(wk_head + '\n\n' + item_lines(week.get('items', []), 70) + '\n\nსრული ოცეული: ' + SITE + '/#/week')
     return msgs
 
@@ -101,7 +109,6 @@ def send(text):
     payload = json.dumps({
         'chat_id': chat,
         'text': text,
-        'disable_web_page_preview': True,
         'link_preview_options': {'is_disabled': True}
     }).encode('utf-8')
     req = urllib.request.Request(url, data=payload, headers={'Content-Type': 'application/json'})

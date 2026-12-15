@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>Google for Developers</title>
+ <entry>
+  <id>yt:video:-TdPrW_yVek</id>
+  <yt:videoId>-TdPrW_yVek</yt:videoId>
+  <yt:channelId>UC_x5XG1OV2P6uZZ5FSM9Ttw</yt:channelId>
+  <title>🎹 Turning everyday sounds into music with Gemini 4</title>
+  <author><name>Google for Developers</name></author>
+  <link rel="alternate" href="https://www.youtube.com/shorts/-TdPrW_yVek"/>
+  <published>2026-12-14T17:00:35+00:00</published>
+  <media:group>
+   <media:community>
+    <media:starRating count="65" average="5.00" min="1" max="5"/>
+    <media:statistics views="1401"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:E02Hngge0zI</id>
+  <yt:videoId>E02Hngge0zI</yt:videoId>
+  <yt:channelId>UC_x5XG1OV2P6uZZ5FSM9Ttw</yt:channelId>
+  <title>Make fast multimodal decisions with the Gemini Decisions API</title>
+  <author><name>Google for Developers</name></author>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=E02Hngge0zI"/>
+  <published>2026-12-11T20:00:05+00:00</published>
+  <media:group>
+   <media:community>
+    <media:starRating count="280" average="5.00" min="1" max="5"/>
+    <media:statistics views="21318"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

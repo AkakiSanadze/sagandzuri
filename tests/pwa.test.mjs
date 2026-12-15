@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+
+function cssBlocks(css) {
+  const src = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const blocks = [];
+  for (const chunk of src.split('}')) {
+    const i = chunk.indexOf('{');
+    if (i === -1) continue;
+    blocks.push({ selector: chunk.slice(0, i).trim(), body: chunk.slice(i + 1) });
+  }
+  return blocks;
+}
+function toPx(token) {
+  const m = String(token).trim().match(/^([\d.]+)(px|rem)$/i);
+  if (!m) return NaN;
+  return m[2].toLowerCase() === 'rem' ? Number(m[1]) * 16 : Number(m[1]);
+}
+function fontSizePx(value) {
+  const v = String(value).trim().toLowerCase();
+  const max = v.match(/^max\(([^,]+),([^)]+)\)$/);
+  if (max) return Math.max(toPx(max[1]), toPx(max[2]));
+  return toPx(v);
+}
+const FIELD_SELECTOR = /(^|[\s,>])(input|textarea|select)\b/;
+
+test('no form field renders below 16px (iOS auto-zoom guard)', () => {
+  const offenders = [];
+  for (const { selector, body } of cssBlocks(read('css/style.css'))) {
+    if (!FIELD_SELECTOR.test(selector)) continue;
+    const m = body.match(/font-size:\s*([^;}]+)/);
+    if (!m) continue;
+    const px = fontSizePx(m[1]);
+    assert.ok(Number.isFinite(px), `unparseable font-size "${m[1].trim()}" in "${selector}"`);
+    if (px < 16) offenders.push(`${selector} -> ${m[1].trim()} (${px}px)`);
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test('.search-input declares an explicit >=16px font-size', () => {
+  const ok = cssBlocks(read('css/style.css')).some(({ selector, body }) => {
+    if (!/\.search-input\b/.test(selector)) return false;
+    const m = body.match(/font-size:\s*([^;}]+)/);
+    return !!m && fontSizePx(m[1]) >= 16;
+  });
+  assert.ok(ok, 'no >=16px font-size rule for .search-input');
+});

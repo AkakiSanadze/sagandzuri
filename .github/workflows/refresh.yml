@@ -22,7 +22,7 @@ jobs:
         run: |
           git config user.name "sagandzuri-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/snapshot.json img/thumbs
+          git add data/snapshot.json data/today.json data/week.json feed.xml img/thumbs
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "chore: refresh catalog"
           git push

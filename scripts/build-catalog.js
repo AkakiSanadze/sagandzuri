@@ -4,6 +4,7 @@ const path = require('node:path');
 const { parseFeed } = require('../lib/feed');
 const { mergeSnapshot } = require('../lib/snapshot');
 const { loadRules } = require('../lib/politics');
+const { buildAgentExports } = require('../lib/export');
 
 const ROOT = path.resolve(__dirname, '..');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
@@ -101,6 +102,10 @@ async function main() {
   }
 
   fs.writeFileSync(prevPath, JSON.stringify(snap, null, 1) + '\n');
+  const exportsData = buildAgentExports(snap);
+  fs.writeFileSync(path.join(ROOT, 'data', 'today.json'), JSON.stringify(exportsData.today, null, 1) + '\n');
+  fs.writeFileSync(path.join(ROOT, 'data', 'week.json'), JSON.stringify(exportsData.week, null, 1) + '\n');
+  fs.writeFileSync(path.join(ROOT, 'feed.xml'), exportsData.rss);
   const today = snap.days[snap.days.length - 1] || null;
   const week = snap.weeks[snap.weeks.length - 1] || null;
   console.log(JSON.stringify({

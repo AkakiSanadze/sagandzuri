@@ -17,6 +17,14 @@
 - არქივი პერმანენტულია: ინახება ბოლო ათი წლის დღეები და კვირები; ძველი ჩანაწერები გიტის ისტორიაშიც რჩება.
 - პოლიტიკის ფილტრი: ვიდეოებს ესმება isPolitics ნიშანი (სათაურისა და არხის სიტყვები, არხების სია ფაილიდან data/politics.json); ინტერფეისზე „პოლიტიკის დამალვა“ ღილაკი (localStorage: sg.nopolitics) მალავს მათ ათეულიდან, ოცეულიდან და არქივიდან.
 
+## Agent-ready & Telegram
+
+- `/data/today.json` — დღის ათეული მანქანისთვის (rank, id, title, channel, band, bandLabel, score, views, likes, url, thumb, isPolitics).
+- `/data/week.json` — კვირის ოცეული იმავე ფორმატში.
+- `/feed.xml` — RSS 2.0 დღის ათეულზე; `/llms.txt` — აგენტებისთვის საიტისა და მონაცემების რუკა.
+- `scripts/telegram-digest.py` — Telegram-დაიჯესტი პირდაპირ Bot API-ით (`--dry` ტექსტს ბეჭდავს). Hermes cron `sagandzuri-daily` ყოველ დღე 11:10-ზე აგზავნის `today.json`-ს, ორშაბათს — `week.json`-საც.
+- build-catalog ავტომატურად აახლებს `today.json`, `week.json`, `feed.xml`-ს snapshot-თან ერთად.
+
 ## ლოკალურად
 
 ```bash

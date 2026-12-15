@@ -5,3 +5,5 @@ concepts/
 .env
 data/discover.log
 data/channel-candidates.json
+.vercel
+.env*

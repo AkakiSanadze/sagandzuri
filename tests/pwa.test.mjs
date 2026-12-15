@@ -108,6 +108,37 @@ test('app.js: politicsBar is rendered only in archive, not in renderPicks', () =
   assert.equal(m[0].includes('politicsBar('), false, 'renderPicks should not render politicsBar');
 });
 
+test('keyboard: themed focus-visible ring and reduced-motion guard exist', () => {
+  const style = read('css/style.css');
+  assert.ok(style.includes(':focus-visible'), 'style.css must theme :focus-visible');
+  assert.ok(style.includes('prefers-reduced-motion'), 'style.css must guard prefers-reduced-motion');
+});
+
+test('desktop header nav: .nav-links exists with the same data-routes as the tabbar', () => {
+  const idx = read('index.html');
+  const app = read('js/app.js');
+  assert.ok(idx.includes('class="nav-links"'), 'header nav missing');
+  for (const r of ['home', 'week', 'archive', 'how']) {
+    assert.ok((idx.match(new RegExp(`data-route="${r}"`, 'g')) || []).length >= 2, 'route missing in a nav: ' + r);
+  }
+  assert.ok(app.includes("'.tabbar a, .nav-links a'"), 'showRoute must mark aria-current in both navs');
+});
+
+test('archive: search input renders above the filter chips and day summaries keep a chevron', () => {
+  const app = read('js/app.js');
+  const style = read('css/style.css');
+  const iSearch = app.indexOf('root.appendChild(search)');
+  const iChips = app.indexOf('root.appendChild(chips)');
+  assert.ok(iSearch !== -1 && iChips !== -1 && iSearch < iChips, 'search must be appended before chips');
+  assert.ok(style.includes('.day summary::after'), 'day summary needs a custom disclosure chevron');
+});
+
+test('loading state renders a skeleton, not a bare text paragraph', () => {
+  const app = read('js/app.js');
+  assert.ok(app.includes('function skeleton()'), 'skeleton builder missing');
+  assert.ok(app.includes("className: 'skeleton skel-hero'"), 'skeleton hero missing');
+});
+
 test('offline: sw.js caches page.css, limits offline.html to navigations, and offline/404 sync tokens version', () => {
   const sw = read('sw.js');
   const off = read('offline.html');

@@ -393,8 +393,14 @@
     root.appendChild(h('h2', { className: 'section-title', text: COPY.catalog }));
     var polGems = (state.snapshot.videos || []).filter(function (v) { return v.isGem && v.isPolitics; }).length;
     root.appendChild(politicsBar(polGems));
-    var chips = h('div', { className: 'chips', role: 'group', 'aria-label': 'თემა' });
+    var search = h('input', {
+      type: 'search', className: 'search-input', placeholder: COPY.searchPlaceholder,
+      'aria-label': COPY.searchPlaceholder, value: state.archive.q,
+      oninput: function () { state.archive.q = this.value; renderCatalogList(listBox); }
+    });
+    root.appendChild(search);
     var listBox = h('div', { className: 'catalog-box' });
+    var chips = h('div', { className: 'chips', role: 'group', 'aria-label': 'თემა' });
     var defs = [['all', COPY.all]].concat(Array.from(state.cats.entries()));
     defs.forEach(function (pair) {
       chips.appendChild(h('button', {
@@ -427,9 +433,10 @@
       'aria-label': COPY.searchPlaceholder, value: state.archive.q,
       oninput: function () { state.archive.q = this.value; renderCatalogList(listBox); }
     });
+    root.appendChild(h('p', { className: 'facet-label', text: 'თემა' }));
     root.appendChild(chips);
+    root.appendChild(h('p', { className: 'facet-label', text: COPY.bandFilterLabel }));
     root.appendChild(bandChips);
-    root.appendChild(search);
     root.appendChild(listBox);
     renderCatalogList(listBox);
   }
@@ -495,7 +502,7 @@
   function showRoute() {
     var route = currentRoute();
     ROUTES.forEach(function (r) { document.getElementById('view-' + r).hidden = r !== route; });
-    Array.prototype.forEach.call(document.querySelectorAll('.tabbar a'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('.tabbar a, .nav-links a'), function (a) {
       if (a.getAttribute('data-route') === route) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
@@ -523,11 +530,20 @@
     showToast.timer = window.setTimeout(function () { t.classList.remove('show'); }, 6000);
   }
 
+  function skeleton() {
+    var box = h('div', { className: 'skel-wrap', role: 'status', 'aria-busy': 'true', 'aria-label': COPY.loading });
+    box.appendChild(h('div', { className: 'skeleton skel-hero' }));
+    var grid = h('div', { className: 'skel-grid' });
+    for (var i = 0; i < 4; i++) grid.appendChild(h('div', { className: 'skeleton skel-card' }));
+    box.appendChild(grid);
+    return box;
+  }
+
   async function load() {
     var offline = false;
     var snap = null;
     var homeView = document.getElementById('view-home');
-    if (homeView && !homeView.childNodes.length) homeView.appendChild(h('p', { className: 'empty', text: COPY.loading }));
+    if (homeView && !homeView.childNodes.length) homeView.appendChild(skeleton());
     try {
       var res = await fetch(DATA_URL, { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);

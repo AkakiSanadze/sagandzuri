@@ -6,3 +6,4 @@ concepts/
 data/discover.log
 data/channel-candidates.json
 __pycache__/
+.hermes/

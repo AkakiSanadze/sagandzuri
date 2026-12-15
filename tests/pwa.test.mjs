@@ -75,7 +75,7 @@ test('player: CSP allows the youtube-nocookie frame and dialog markup exists', (
 
 test('how page: method copy matches current numbers', () => {
   const app = read('js/app.js');
-  for (const s of ['2 000 ნახვა', '50 მოწონება', '5 ადგილი — 10 ათასამდე', '8 — 10 ათასამდე', '60 დღით', '30 დღით', '(მოწონება + 10)', '(ნახვა + 500)']) {
+  for (const s of ['2 000 ნახვა', '50 მოწონება', '5 ადგილი — 10 ათასამდე', '8 ადგილი ეთმობა 10 ათასამდე', '60 დღის', '30 დღის', '(მოწონება + 10)', '(ნახვა + 500)']) {
     assert.ok(app.includes(s), 'missing method copy: ' + s);
   }
 });
@@ -84,13 +84,13 @@ test('politics filter: UI strings and isPolitics wiring present', () => {
   const app = read('js/app.js');
   for (const s of ['პოლიტიკის დამალვა', 'პოლიტიკის ჩვენება', 'v.isPolitics', 'sg.nopolitics']) assert.ok(app.includes(s), 'missing: ' + s);
   assert.ok(app.includes('დღის ათეულსა და კვირის ოცეულში საერთოდ არ ხვდება'), 'how copy must say politics videos are never picked');
-  assert.ok(app.includes('ფილტრის ღილაკი მხოლოდ არქივშია'), 'how copy must say the filter toggle lives only in the archive');
+  assert.ok(app.includes('მხოლოდ არქივის კატალოგშია განთავსებული'), 'how copy must say the filter toggle lives only in the archive');
   assert.equal(app.includes('მალავს არქივსა და ძებნას'), false, 'how copy must not imply the toggle is on every page');
 });
 
 test('how page: about section explains the project purpose and capabilities', () => {
   const app = read('js/app.js');
-  for (const s of ['პროექტის შესახებ', 'საგანძურის მიზანია ეს დამალული ვიდეოები გამოაჩინოს',
+  for (const s of ['პროექტის შესახებ', '„საგანძურის“ მიზანი სწორედ ასეთი დაფარული მარგალიტების აღმოჩენაა',
     'დღეს —', 'კვირა —', 'არქივი —', 'საგანძურის კატალოგი —', 'პოლიტიკის ფილტრი —',
     'ჩაშენებული პლეერი —', 'აპლიკაცია და RSS —']) {
     assert.ok(app.includes(s), 'missing about copy: ' + s);
@@ -101,7 +101,7 @@ test('how page: about section explains the project purpose and capabilities', ()
 
 test('how page: method copy says gambling videos are excluded from daily and weekly picks', () => {
   const app = read('js/app.js');
-  assert.ok(app.includes('აზარტული თამაშების თემატიკის'), 'how copy must say gambling videos are not picked');
+  assert.ok(app.includes('აზარტულ თამაშებთან'), 'how copy must say gambling videos are not picked');
 });
 
 test('css variables: every var(--*) in style.css is defined in tokens.css', () => {

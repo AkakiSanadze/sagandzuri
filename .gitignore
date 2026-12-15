@@ -2,8 +2,6 @@ node_modules/
 .vercel/
 concepts/
 .DS_Store
-.env
+.env*
 data/discover.log
 data/channel-candidates.json
-.vercel
-.env*

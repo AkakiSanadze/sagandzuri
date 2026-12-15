@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Builds the favicon suite and the OG image from favicon/icon-master.webp.
-# ASCII-only source: Georgian strings come from data/labels.json.
+# ASCII-only source: Georgian strings come from scripts/labels.json.
 import json
 import os
 from PIL import Image, ImageDraw, ImageFont

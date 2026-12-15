@@ -85,3 +85,12 @@ test('politics filter: UI strings and isPolitics wiring present', () => {
   for (const s of ['პოლიტიკის დამალვა', 'პოლიტიკის ჩვენება', 'v.isPolitics', 'sg.nopolitics']) assert.ok(app.includes(s), 'missing: ' + s);
   assert.ok(app.includes('დღის ათეულსა და კვირის ოცეულში საერთოდ არ ხვდებიან'), 'how copy must say politics videos are never picked');
 });
+
+test('css variables: every var(--*) in style.css is defined in tokens.css', () => {
+  const tokens = read('css/tokens.css');
+  const style = read('css/style.css');
+  const defined = new Set([...tokens.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+  const used = [...new Set([...style.matchAll(/var\((--[a-z0-9-]+)/gi)].map((m) => m[1]))];
+  const missing = used.filter((v) => !defined.has(v));
+  assert.deepEqual(missing, []);
+});

@@ -94,3 +94,16 @@ test('css variables: every var(--*) in style.css is defined in tokens.css', () =
   const missing = used.filter((v) => !defined.has(v));
   assert.deepEqual(missing, []);
 });
+
+test('app.js: whyPair scopes id by view key and player restores focus on close', () => {
+  const app = read('js/app.js');
+  assert.ok(app.includes("'why-' + prefix + '-' + v.id"), 'whyId must include view prefix');
+  assert.ok(app.includes('lastFocus'), 'openPlayer/closePlayer must track and restore focus');
+});
+
+test('app.js: politicsBar is rendered only in archive, not in renderPicks', () => {
+  const app = read('js/app.js');
+  const m = app.match(/function renderPicks\([\s\S]*?\n  \}/);
+  assert.ok(m, 'renderPicks not found');
+  assert.equal(m[0].includes('politicsBar('), false, 'renderPicks should not render politicsBar');
+});

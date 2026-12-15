@@ -35,7 +35,6 @@
     polHide: 'პოლიტიკის დამალვა',
     polShow: 'პოლიტიკის ჩვენება',
     polHidden: 'დამალულია პოლიტიკური ვიდეო: ',
-    polEmpty: 'პოლიტიკის გარეშე ვიდეო არ დარჩა — გამორთე ფილტრი.',
   };
 
   var BANDS = { s: '10 ათასამდე', m: '10–50 ათასი', l: '50–200 ათასი', xl: '200 ათასზე მეტი' };
@@ -114,8 +113,8 @@
     return state.cats.get(id) || '';
   }
 
-  function whyPair(v) {
-    var whyId = 'why-' + v.id;
+  function whyPair(v, prefix) {
+    var whyId = 'why-' + prefix + '-' + v.id;
     var why = h('div', { className: 'card-why', id: whyId, hidden: true }, [
       h('p', { text: 'ხარისხის ქულა: ' + v.score + ' / 100' }),
       h('p', { text: 'პროპორციის ქულა: ' + Math.round((v.ratioScore || 0) * 100) + ' / 100 (წონა 80%)' }),
@@ -165,9 +164,12 @@
     ]);
   }
 
+  var lastFocus = null;
+
   function openPlayer(v) {
     var dlg = document.getElementById('player-dialog');
     if (!dlg) { window.open(watchUrl(v), '_blank', 'noopener'); return; }
+    lastFocus = document.activeElement;
     document.getElementById('player-title').textContent = v.title;
     document.getElementById('player-meta').textContent = channelTitle(v) + ' \u00b7 ' + COPY.score + ' ' + v.score + ' \u00b7 ' + bandLabel(v.views);
     var out = document.getElementById('player-out');
@@ -199,6 +201,10 @@
     if (stage) stage.replaceChildren();
     if (dlg.open && typeof dlg.close === 'function') dlg.close();
     else dlg.removeAttribute('open');
+    if (lastFocus && typeof lastFocus.focus === 'function' && lastFocus.isConnected) {
+      lastFocus.focus();
+    }
+    lastFocus = null;
   }
 
   function initPlayer() {
@@ -217,8 +223,8 @@
     });
   }
 
-  function heroCard(v) {
-    var pair = whyPair(v);
+  function heroCard(v, prefix) {
+    var pair = whyPair(v, prefix);
     return h('article', { className: 'card-hero' }, [
       h('div', { className: 'hero-media' }, [
         h('img', { className: 'hero-img', src: 'img/thumbs/' + encodeURIComponent(v.id) + '.jpg', alt: '', width: '480', height: '360', loading: 'eager', decoding: 'async' }),
@@ -243,8 +249,8 @@
     ]);
   }
 
-  function miniCard(v, rank) {
-    var pair = whyPair(v);
+  function miniCard(v, rank, prefix) {
+    var pair = whyPair(v, prefix);
     return h('article', { className: 'card-mini' }, [
       h('div', { className: 'mini-media' }, [
         h('span', { className: 'mini-no', text: '\u2116' + rank }),
@@ -284,10 +290,7 @@
   function setPolitics(on) {
     state.politics = !!on;
     try { localStorage.setItem('sg.nopolitics', state.politics ? '1' : '0'); } catch (e) {}
-    var route = currentRoute();
-    if (route === 'home') renderHome();
-    else if (route === 'week') renderWeek();
-    else if (route === 'archive') renderArchive();
+    if (currentRoute() === 'archive') renderArchive();
   }
 
   function renderPicks(root, key, subText, ids) {
@@ -295,18 +298,15 @@
     root.appendChild(h('h1', { className: 'view-title', text: TITLES[key] }));
     root.appendChild(h('p', { className: 'view-sub', text: subText }));
     var vids = (ids || []).map(function (id) { return state.index.get(id); }).filter(Boolean);
-    var hiddenCount = state.politics ? vids.filter(function (v) { return v.isPolitics; }).length : 0;
-    if (state.politics) vids = vids.filter(function (v) { return !v.isPolitics; });
-    root.appendChild(politicsBar(hiddenCount));
     if (!vids.length) {
-      root.appendChild(h('p', { className: 'empty', text: state.politics ? COPY.polEmpty : (key === 'home' ? COPY.emptyDay : COPY.emptyWeek) }));
+      root.appendChild(h('p', { className: 'empty', text: key === 'home' ? COPY.emptyDay : COPY.emptyWeek }));
       return;
     }
-    root.appendChild(heroCard(vids[0]));
+    root.appendChild(heroCard(vids[0], key));
     if (vids.length > 1) {
       root.appendChild(h('h2', { className: 'section-title', text: key === 'home' ? COPY.rest : COPY.restWeek }));
       var grid = h('div', { className: 'grid' });
-      vids.slice(1).forEach(function (v, i) { grid.appendChild(miniCard(v, i + 2)); });
+      vids.slice(1).forEach(function (v, i) { grid.appendChild(miniCard(v, i + 2, key)); });
       root.appendChild(grid);
     }
   }
@@ -331,12 +331,17 @@
   function catalogRows() {
     var q = state.archive.q.trim().toLowerCase();
     var cat = state.archive.cat;
+    var band = state.archive.band;
+    var hidePol = state.politics;
     return (state.snapshot.videos || [])
-      .filter(function (v) { return v.isGem; })
-      .filter(function (v) { return !(state.politics && v.isPolitics); })
-      .filter(function (v) { return cat === 'all' || v.category === cat; })
-      .filter(function (v) { return state.archive.band === 'all' || bandOf(v.views) === state.archive.band; })
-      .filter(function (v) { return !q || (v.title + ' ' + channelTitle(v)).toLowerCase().indexOf(q) !== -1; })
+      .filter(function (v) {
+        if (!v.isGem) return false;
+        if (hidePol && v.isPolitics) return false;
+        if (cat !== 'all' && v.category !== cat) return false;
+        if (band !== 'all' && bandOf(v.views) !== band) return false;
+        if (q && (v.title + ' ' + channelTitle(v)).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      })
       .sort(function (a, b) { return (b.score - a.score) || (b.likes - a.likes); });
   }
 

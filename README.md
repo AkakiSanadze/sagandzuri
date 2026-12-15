@@ -17,7 +17,7 @@ python3 -m http.server 4173 --directory .
 # გახსენი http://localhost:4173
 
 node scripts/build-catalog.js   # snapshot-ის განახლება (ინტერნეტი სჭირდება)
-node --test tests/              # ტესტები
+node --test                     # ტესტები
 ```
 
 ## არხის დამატება

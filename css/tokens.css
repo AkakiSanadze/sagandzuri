@@ -13,7 +13,7 @@
 [data-theme="light"]{
   /* cream playbill */
   --bg:#f6eedd; --bg-2:#efe3cc; --surface:#fff9ee; --surface-elevated:#fffdf7;
-  --text:#221710; --text-muted:#6f5f4c; --primary:#a8641c; --primary-contrast:#fff9ee;
+  --text:#221710; --text-muted:#6f5f4c; --primary:#9c5c17; --primary-contrast:#fff9ee;
   --gold:#a8641c; --gold-2:#8a4f12; --gold-soft:rgba(168,100,28,.12);
   --border:#dcccb2; --success:#3f6b45; --danger:#a8321f;
   --shadow:0 1px 0 rgba(34,23,16,.06), 0 16px 30px -24px rgba(34,23,16,.4);

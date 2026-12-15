@@ -21,7 +21,8 @@
     offline: 'ინტერნეტი არ არის — ნაჩვენებია ბოლოს შენახული ვერსია',
     stale: 'დღევანდელი განახლება ჯერ არ მოსულა — ნაჩვენებია ბოლო ხუთეული.',
     rest: 'დღის დანარჩენი ოთხეული',
-    restWeek: 'კვირის დანარჩენი ცხრეული'
+    restWeek: 'კვირის დანარჩენი ცხრეული',
+    loading: 'იტვირთება…',
   };
 
   var state = {
@@ -278,7 +279,7 @@
       li('ეს არ არის Shorts')
     ]));
     root.appendChild(h('h2', { className: 'section-title', text: 'როგორ ნაწილდება' }));
-    root.appendChild(p('ყოველ დღეს ირჩევა ხუთი საუკეთესო ვიდეო — ერთი არხიდან მაქსიმუმ ერთი. ნაჩვენები ვიდეო 60 დღის განმავლობაში აღარ ბრუნდება ხუთეულში. ორშაბათს ირჩევა კვირის ათი რჩეული.', 'how-block'));
+    root.appendChild(p('ყოველ დღეს ირჩევა ხუთი საუკეთესო ვიდეო — ერთი არხიდან მაქსიმუმ ერთი. ნაჩვენები ვიდეო 60 დღის განმავლობაში აღარ ბრუნდება ხუთეულში. ორშაბათს ირჩევა კვირის ათი რჩეული. კვირის რჩეულში ვიდეო 14 დღის განმავლობაში აღარ მეორდება.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'რატომ არა ნახვები?' }));
     root.appendChild(p('მილიონი ნახვა არ ნიშნავს, რომ ვიდეო კარგია — ის მხოლოდ იმას ნიშნავს, რომ ბევრმა ნახა. ჩვენ ვეძებთ მათ, ვინც ცოტამ იცის, მაგრამ ძალიან შეაფასა.', 'how-block'));
     var days = state.snapshot.days || [];
@@ -324,6 +325,8 @@
   async function load() {
     var offline = false;
     var snap = null;
+    var homeView = document.getElementById('view-home');
+    if (homeView && !homeView.childNodes.length) homeView.appendChild(h('p', { className: 'empty', text: COPY.loading }));
     try {
       var res = await fetch(DATA_URL, { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);

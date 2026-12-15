@@ -5,3 +5,4 @@ concepts/
 .env*
 data/discover.log
 data/channel-candidates.json
+__pycache__/

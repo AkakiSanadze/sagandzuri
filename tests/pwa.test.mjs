@@ -84,6 +84,19 @@ test('politics filter: UI strings and isPolitics wiring present', () => {
   const app = read('js/app.js');
   for (const s of ['პოლიტიკის დამალვა', 'პოლიტიკის ჩვენება', 'v.isPolitics', 'sg.nopolitics']) assert.ok(app.includes(s), 'missing: ' + s);
   assert.ok(app.includes('დღის ათეულსა და კვირის ოცეულში საერთოდ არ ხვდებიან'), 'how copy must say politics videos are never picked');
+  assert.ok(app.includes('ფილტრის ღილაკი მხოლოდ არქივშია'), 'how copy must say the filter toggle lives only in the archive');
+  assert.equal(app.includes('მალავს არქივსა და ძებნას'), false, 'how copy must not imply the toggle is on every page');
+});
+
+test('how page: about section explains the project purpose and capabilities', () => {
+  const app = read('js/app.js');
+  for (const s of ['პროექტის შესახებ', 'საგანძურის მიზანია ეს დამალული საგანძური გამოაჩინოს',
+    'დღეს —', 'კვირა —', 'არქივი —', 'საგანძურის კატალოგი —', 'პოლიტიკის ფილტრი —',
+    'ჩაშენებული პლეერი —', 'აპლიკაცია და RSS —']) {
+    assert.ok(app.includes(s), 'missing about copy: ' + s);
+  }
+  const how = app.slice(app.indexOf('function renderHow('));
+  assert.ok(how.indexOf('პროექტის შესახებ') < how.indexOf('ხარისხის ქულა'), 'about section must come before the score section');
 });
 
 test('css variables: every var(--*) in style.css is defined in tokens.css', () => {
@@ -130,6 +143,7 @@ test('archive: search input renders above the filter chips and day summaries kee
   const iSearch = app.indexOf('root.appendChild(search)');
   const iChips = app.indexOf('root.appendChild(chips)');
   assert.ok(iSearch !== -1 && iChips !== -1 && iSearch < iChips, 'search must be appended before chips');
+  assert.equal((app.match(/var search = h\('input'/g) || []).length, 1, 'archive search input must be created once');
   assert.ok(style.includes('.day summary::after'), 'day summary needs a custom disclosure chevron');
 });
 

@@ -1,33 +1,11 @@
 {
  "site": "https://sagandzuri.vercel.app",
- "generatedAt": "2026-12-15T13:46:25.963Z",
+ "generatedAt": "2026-12-15T13:52:11.112Z",
  "weekStart": "2026-12-14",
  "count": 20,
  "items": [
   {
    "rank": 1,
-   "id": "XZZzdUiLJ2M",
-   "title": "დავით ჭაბუკაშვილი_სანდრო ბრეგაძე!",
-   "channelId": "UCtNutbsdHGQCQqauaUosm1g",
-   "channel": "ქართველთა დიდი გაერთიანება",
-   "category": "education",
-   "categoryLabel": "განათლება",
-   "band": "s",
-   "bandLabel": "10 ათასამდე",
-   "bandRange": [
-    2000,
-    9999
-   ],
-   "score": 72,
-   "views": 3089,
-   "likes": 188,
-   "published": "2026-12-09T01:46:32+00:00",
-   "isPolitics": true,
-   "url": "https://www.youtube.com/watch?v=XZZzdUiLJ2M",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/XZZzdUiLJ2M.jpg"
-  },
-  {
-   "rank": 2,
    "id": "ZzwhlJjOqMM",
    "title": "პირველი კვირები მიასთან ერთად | საუკეთესო საჩუქარი მივიღეთ 🌸💕",
    "channelId": "UCPMIjQ697cE_ACOaq9CoPJQ",
@@ -49,29 +27,7 @@
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/ZzwhlJjOqMM.jpg"
   },
   {
-   "rank": 3,
-   "id": "AJUFxNQqnoY",
-   "title": "რომელია ყველა დროის საუკეთესო თამაშები და ბევრი სხვა რამ // LIVE",
-   "channelId": "UCvSJj6nfmQ-VkcIbghlBjNw",
-   "channel": "Mr. ნიკსონ",
-   "category": "tech",
-   "categoryLabel": "ტექნოლოგია",
-   "band": "s",
-   "bandLabel": "10 ათასამდე",
-   "bandRange": [
-    2000,
-    9999
-   ],
-   "score": 41,
-   "views": 3182,
-   "likes": 87,
-   "published": "2026-12-08T17:42:18+00:00",
-   "isPolitics": false,
-   "url": "https://www.youtube.com/watch?v=AJUFxNQqnoY",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/AJUFxNQqnoY.jpg"
-  },
-  {
-   "rank": 4,
+   "rank": 2,
    "id": "X5hwGBsNaMA",
    "title": "საკვირაო ღვთისმსახურება | 29 ნოემბერი, 2026",
    "channelId": "UCKwvtq2kuntAOv9-6zglRpQ",
@@ -85,7 +41,7 @@
     9999
    ],
    "score": 40,
-   "views": 2107,
+   "views": 2106,
    "likes": 59,
    "published": "2026-11-29T20:59:58+00:00",
    "isPolitics": false,
@@ -93,7 +49,7 @@
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/X5hwGBsNaMA.jpg"
   },
   {
-   "rank": 5,
+   "rank": 3,
    "id": "EMafz7A25yM",
    "title": "საკუთარი თავის ჩანაცვლებას ვაჩქარებთ! Microsoft, Skype, Teams | Sophia Shinjikashvili Devtherapy #38",
    "channelId": "UCHzaT-JZeoOCAlZWyUFc4qQ",
@@ -115,7 +71,7 @@
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/EMafz7A25yM.jpg"
   },
   {
-   "rank": 6,
+   "rank": 4,
    "id": "4BaLwXFrAfM",
    "title": "რა ეროვნების იყვნენ აფხაზთა მეფეები?",
    "channelId": "UCUBsU-p_D4RwjgFFJhZauIA",
@@ -137,29 +93,7 @@
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/4BaLwXFrAfM.jpg"
   },
   {
-   "rank": 7,
-   "id": "iBLW3eNS1Ek",
-   "title": "ზელენსკი პუტინს ყირიმის ხიდის გამო მიწასთან ასწორებს",
-   "channelId": "UCOwd9W2Z-SA2ng88qEziY8w",
-   "channel": "ბიზნესი და გეოპოლიტიკა",
-   "category": "business",
-   "categoryLabel": "ბიზნესი",
-   "band": "s",
-   "bandLabel": "10 ათასამდე",
-   "bandRange": [
-    2000,
-    9999
-   ],
-   "score": 37,
-   "views": 2593,
-   "likes": 62,
-   "published": "2026-11-30T02:00:18+00:00",
-   "isPolitics": true,
-   "url": "https://www.youtube.com/watch?v=iBLW3eNS1Ek",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/iBLW3eNS1Ek.jpg"
-  },
-  {
-   "rank": 8,
+   "rank": 5,
    "id": "ASe5aZ7G3_k",
    "title": "რა უნდა იდოს 31 დეკემბერს საახალწლო სუფრაზე - ასტროლოგის რჩევები | ეპიზოდი 01",
    "channelId": "UCe0VBaM6l8rUSDXfcIkn1JA",
@@ -181,6 +115,72 @@
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/ASe5aZ7G3_k.jpg"
   },
   {
+   "rank": 6,
+   "id": "UIzmO-tetx0",
+   "title": "🎥 როგორ დაიწყო გვანცას პოდკასტი? ვინ დგას და რა ხდება კადრს მიღმა ? 🥰",
+   "channelId": "UC2UUttjzNMiIukit2VeQQ1w",
+   "channel": "Gvantsa's Podcast・გვანცას პოდკასტი",
+   "category": "podcast",
+   "categoryLabel": "პოდკასტი",
+   "band": "s",
+   "bandLabel": "10 ათასამდე",
+   "bandRange": [
+    2000,
+    9999
+   ],
+   "score": 33,
+   "views": 7672,
+   "likes": 130,
+   "published": "2026-12-10T16:00:11+00:00",
+   "isPolitics": false,
+   "url": "https://www.youtube.com/watch?v=UIzmO-tetx0",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/UIzmO-tetx0.jpg"
+  },
+  {
+   "rank": 7,
+   "id": "-7qk9uM7yww",
+   "title": "წლის თამაში 2014–2026: ვინ მოიგო დამსახურებულად და ვინ არა?",
+   "channelId": "UCvSJj6nfmQ-VkcIbghlBjNw",
+   "channel": "Mr. ნიკსონ",
+   "category": "tech",
+   "categoryLabel": "ტექნოლოგია",
+   "band": "s",
+   "bandLabel": "10 ათასამდე",
+   "bandRange": [
+    2000,
+    9999
+   ],
+   "score": 32,
+   "views": 4812,
+   "likes": 84,
+   "published": "2026-12-12T12:00:00+00:00",
+   "isPolitics": false,
+   "url": "https://www.youtube.com/watch?v=-7qk9uM7yww",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/-7qk9uM7yww.jpg"
+  },
+  {
+   "rank": 8,
+   "id": "YroPHNalqtc",
+   "title": "პირველი ქართველი მამაკაცი ლაზერის სპეციალისტი თბილისში | Lazer Tazo Studio | ბიზნეს ამბავი",
+   "channelId": "UC2nIMxSX3Uce7gnvAoFCC6g",
+   "channel": "შენი ამბავი • sheni ambavi",
+   "category": "podcast",
+   "categoryLabel": "პოდკასტი",
+   "band": "s",
+   "bandLabel": "10 ათასამდე",
+   "bandRange": [
+    2000,
+    9999
+   ],
+   "score": 32,
+   "views": 3667,
+   "likes": 66,
+   "published": "2026-11-25T19:04:05+00:00",
+   "isPolitics": false,
+   "url": "https://www.youtube.com/watch?v=YroPHNalqtc",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/YroPHNalqtc.jpg"
+  },
+  {
    "rank": 9,
    "id": "3rypfCu5yk8",
    "title": "არ გაბედო ამ სასტუმროში დარჩენა! | WELCOME TO KOWLOON",
@@ -195,7 +195,7 @@
     49999
    ],
    "score": 56,
-   "views": 25706,
+   "views": 25711,
    "likes": 932,
    "published": "2026-12-08T12:00:19+00:00",
    "isPolitics": false,
@@ -217,7 +217,7 @@
     49999
    ],
    "score": 55,
-   "views": 18535,
+   "views": 18536,
    "likes": 660,
    "published": "2026-12-08T17:01:24+00:00",
    "isPolitics": false,
@@ -226,50 +226,6 @@
   },
   {
    "rank": 11,
-   "id": "TUdAUiCNCmQ",
-   "title": "ლექტორიუმი | ქვეყნის მთავარი დილემა - ქართულ-რუსული ურთიერთობა - 04.12.26",
-   "channelId": "UC9zBPHnIER0iw7Cqg1DiGqQ",
-   "channel": "Sakartvelo 3.0",
-   "category": "history",
-   "categoryLabel": "ისტორია",
-   "band": "m",
-   "bandLabel": "10–50 ათასი",
-   "bandRange": [
-    10000,
-    49999
-   ],
-   "score": 35,
-   "views": 19200,
-   "likes": 313,
-   "published": "2026-12-09T15:19:49+00:00",
-   "isPolitics": true,
-   "url": "https://www.youtube.com/watch?v=TUdAUiCNCmQ",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/TUdAUiCNCmQ.jpg"
-  },
-  {
-   "rank": 12,
-   "id": "-SNlg0EtIsE",
-   "title": "მკვლელობა თუ სუიციდი? ლევან სულაშვილის საქმე | შენი ამბავი თაიასთან",
-   "channelId": "UC2nIMxSX3Uce7gnvAoFCC6g",
-   "channel": "შენი ამბავი • sheni ambavi",
-   "category": "podcast",
-   "categoryLabel": "პოდკასტი",
-   "band": "m",
-   "bandLabel": "10–50 ათასი",
-   "bandRange": [
-    10000,
-    49999
-   ],
-   "score": 30,
-   "views": 30949,
-   "likes": 343,
-   "published": "2026-12-05T17:00:10+00:00",
-   "isPolitics": false,
-   "url": "https://www.youtube.com/watch?v=-SNlg0EtIsE",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/-SNlg0EtIsE.jpg"
-  },
-  {
-   "rank": 13,
    "id": "O1XtUwkIk4c",
    "title": "ქართული ლიგა - მესამე მეოთხედფინალი (09.12.2026)",
    "channelId": "UCcgxYHVY_XX_ba-I26XEliw",
@@ -283,7 +239,7 @@
     49999
    ],
    "score": 29,
-   "views": 31516,
+   "views": 31523,
    "likes": 327,
    "published": "2026-12-09T19:32:49+00:00",
    "isPolitics": false,
@@ -291,7 +247,7 @@
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/O1XtUwkIk4c.jpg"
   },
   {
-   "rank": 14,
+   "rank": 12,
    "id": "0LLOOZLVVxA",
    "title": "იბერიის სამეფო: ამბიცია, ძალაუფლება და ღალატი. | სრული დოკუმენტური ფილმი...",
    "channelId": "UC9NEl2okD7MnVNYn9RvqPgQ",
@@ -313,6 +269,50 @@
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/0LLOOZLVVxA.jpg"
   },
   {
+   "rank": 13,
+   "id": "NjM0bHaRSbI",
+   "title": "ყველაზე ენერგიული განწყობა 🎉 ახალი სიმღერების კრებული 🎶 - Ai სიმღერები",
+   "channelId": "UCxtLEIHvm5mYf8rY4bSX5QQ",
+   "channel": "Ai სიმღერები",
+   "category": "music",
+   "categoryLabel": "მუსიკა",
+   "band": "m",
+   "bandLabel": "10–50 ათასი",
+   "bandRange": [
+    10000,
+    49999
+   ],
+   "score": 27,
+   "views": 47598,
+   "likes": 383,
+   "published": "2026-11-27T13:00:20+00:00",
+   "isPolitics": false,
+   "url": "https://www.youtube.com/watch?v=NjM0bHaRSbI",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/NjM0bHaRSbI.jpg"
+  },
+  {
+   "rank": 14,
+   "id": "hvXtdwx-6X8",
+   "title": "საიდუმლო ადგილი თბილისში",
+   "channelId": "UCPN3lUrJ_gkCuFLxl52LnFQ",
+   "channel": "Ilia Chachibaia",
+   "category": "travel",
+   "categoryLabel": "მოგზაურობა",
+   "band": "m",
+   "bandLabel": "10–50 ათასი",
+   "bandRange": [
+    10000,
+    49999
+   ],
+   "score": 24,
+   "views": 11102,
+   "likes": 94,
+   "published": "2026-12-05T13:16:06+00:00",
+   "isPolitics": false,
+   "url": "https://www.youtube.com/watch?v=hvXtdwx-6X8",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/hvXtdwx-6X8.jpg"
+  },
+  {
    "rank": 15,
    "id": "hTMNcf2lrI4",
    "title": "ბიგ თეისთის საიდუმლო რეცეფტი / ჩიაში გაღივებული კალა",
@@ -327,8 +327,8 @@
     200000
    ],
    "score": 58,
-   "views": 159809,
-   "likes": 6120,
+   "views": 159852,
+   "likes": 6121,
    "published": "2026-11-29T09:28:40+00:00",
    "isPolitics": false,
    "url": "https://www.youtube.com/watch?v=hTMNcf2lrI4",
@@ -336,94 +336,72 @@
   },
   {
    "rank": 16,
-   "id": "gIRJIevy2lI",
-   "title": "უჯარმა - ტყეში დაკარგული მეფეთა ქალაქი",
-   "channelId": "UCqkME-gmUkc7bGeW_FspMQw",
-   "channel": "Toma Chagelishvili",
-   "category": "documentary",
-   "categoryLabel": "დოკუმენტური",
-   "band": "l",
-   "bandLabel": "50–200 ათასი",
-   "bandRange": [
-    50000,
-    200000
-   ],
-   "score": 45,
-   "views": 66992,
-   "likes": 1645,
-   "published": "2026-11-20T16:00:09+00:00",
-   "isPolitics": false,
-   "url": "https://www.youtube.com/watch?v=gIRJIevy2lI",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/gIRJIevy2lI.jpg"
-  },
-  {
-   "rank": 17,
-   "id": "ey1WFM_ZFoc",
-   "title": "კვირაში ერთხელ მიშა მშვილდაძესთან — იალტა 2, არა ის...",
-   "channelId": "UCuHdwXa9nlUOxdnKNg3jpOA",
-   "channel": "კვირაში ერთხელ • მიშა მშვილდაძესთან",
-   "category": "comedy",
-   "categoryLabel": "სიცილი",
-   "band": "l",
-   "bandLabel": "50–200 ათასი",
-   "bandRange": [
-    50000,
-    200000
-   ],
-   "score": 43,
-   "views": 79264,
-   "likes": 1846,
-   "published": "2026-11-28T19:03:47+00:00",
-   "isPolitics": false,
-   "url": "https://www.youtube.com/watch?v=ey1WFM_ZFoc",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/ey1WFM_ZFoc.jpg"
-  },
-  {
-   "rank": 18,
-   "id": "sPABZWqmPWY",
-   "title": "ნინო მუმლაძე: თეატრის ინტრიგები, დედობა და პოსტსამშობიარო დეპრესია",
-   "channelId": "UC2UUttjzNMiIukit2VeQQ1w",
-   "channel": "Gvantsa's Podcast・გვანცას პოდკასტი",
-   "category": "podcast",
-   "categoryLabel": "პოდკასტი",
-   "band": "l",
-   "bandLabel": "50–200 ათასი",
-   "bandRange": [
-    50000,
-    200000
-   ],
-   "score": 31,
-   "views": 64344,
-   "likes": 693,
-   "published": "2026-12-01T16:00:09+00:00",
-   "isPolitics": false,
-   "url": "https://www.youtube.com/watch?v=sPABZWqmPWY",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/sPABZWqmPWY.jpg"
-  },
-  {
-   "rank": 19,
-   "id": "7JfTrsJ068E",
-   "title": "#მასტერშეფი საუკეთესო თორმეტეულის გამოვლენა #სეზონიXIII",
+   "id": "6cCmStf0yVs",
+   "title": "#მასტერშეფი საუკეთესო თერთმეტეული",
    "channelId": "UCuwF8AD-_AvkR4vGHVghKDA",
    "channel": "MasterChef Georgia",
    "category": "food",
    "categoryLabel": "კულინარია",
-   "band": "xl",
-   "bandLabel": "200 ათასზე მეტი",
+   "band": "l",
+   "bandLabel": "50–200 ათასი",
    "bandRange": [
-    200001,
-    null
+    50000,
+    200000
    ],
    "score": 26,
-   "views": 261194,
-   "likes": 1525,
-   "published": "2026-11-15T18:00:11+00:00",
+   "views": 190346,
+   "likes": 1218,
+   "published": "2026-12-06T18:00:07+00:00",
    "isPolitics": false,
-   "url": "https://www.youtube.com/watch?v=7JfTrsJ068E",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/7JfTrsJ068E.jpg"
+   "url": "https://www.youtube.com/watch?v=6cCmStf0yVs",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/6cCmStf0yVs.jpg"
   },
   {
-   "rank": 20,
+   "rank": 17,
+   "id": "HsP9mYNeAg8",
+   "title": "ახალი ქართული სიმღერები 2026 | წლის გამორჩეული მუსიკალური კრებული",
+   "channelId": "UCYljXGYrQtV1Zj59G9dk2PA",
+   "channel": "სტუდია ფლეილისტი",
+   "category": "music",
+   "categoryLabel": "მუსიკა",
+   "band": "l",
+   "bandLabel": "50–200 ათასი",
+   "bandRange": [
+    50000,
+    200000
+   ],
+   "score": 28,
+   "views": 85689,
+   "likes": 663,
+   "published": "2026-10-05T05:00:32+00:00",
+   "isPolitics": false,
+   "url": "https://www.youtube.com/watch?v=HsP9mYNeAg8",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/HsP9mYNeAg8.jpg"
+  },
+  {
+   "rank": 18,
+   "id": "taBLCYyzoAQ",
+   "title": "იმერული პოპური 🇬🇪❤️‍🔥 / ქოვერი - ფოტინე - (საქეიფო ახალი ვერსია 🎶)",
+   "channelId": "UCfWXN5J5KpA8cLgORKKT6Pg",
+   "channel": "Fotine - ფოტინე",
+   "category": "culture",
+   "categoryLabel": "კულტურა",
+   "band": "l",
+   "bandLabel": "50–200 ათასი",
+   "bandRange": [
+    50000,
+    200000
+   ],
+   "score": 26,
+   "views": 69662,
+   "likes": 458,
+   "published": "2026-11-05T08:54:14+00:00",
+   "isPolitics": false,
+   "url": "https://www.youtube.com/watch?v=taBLCYyzoAQ",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/taBLCYyzoAQ.jpg"
+  },
+  {
+   "rank": 19,
    "id": "P9WrK2XmA9E",
    "title": "რიო გრანდე – სერია 10 (სეზონი 1)",
    "channelId": "UC3UVtOhkJ0RiOLbO83q2MHA",
@@ -437,12 +415,34 @@
     null
    ],
    "score": 42,
-   "views": 225686,
+   "views": 225684,
    "likes": 4911,
    "published": "2023-12-24T17:50:04+00:00",
    "isPolitics": false,
    "url": "https://www.youtube.com/watch?v=P9WrK2XmA9E",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/P9WrK2XmA9E.jpg"
+  },
+  {
+   "rank": 20,
+   "id": "Ej2pPxFBFCw",
+   "title": "ქართული მოკლემეტრაჟიანი ფილმი \"ორი კვერცხი\"/Georgian Short film \"Two eggs\"",
+   "channelId": "UC8da2nLNEChSeRI2H63kPlw",
+   "channel": "Dachi Brokishvili",
+   "category": "documentary",
+   "categoryLabel": "დოკუმენტური",
+   "band": "xl",
+   "bandLabel": "200 ათასზე მეტი",
+   "bandRange": [
+    200001,
+    null
+   ],
+   "score": 31,
+   "views": 349985,
+   "likes": 3891,
+   "published": "2024-06-18T12:14:37+00:00",
+   "isPolitics": false,
+   "url": "https://www.youtube.com/watch?v=Ej2pPxFBFCw",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/Ej2pPxFBFCw.jpg"
   }
  ]
 }

@@ -220,3 +220,21 @@ test('select: pickWeekly — ბოლო 30 დღის ვიდეოებ�
   assert.deepEqual(picked.slice(0, 2), ['w1', 'w2']);
   assert.ok(picked.includes('w3'));
 });
+
+test('select: pickDaily — პოლიტიკური ვიდეოები არ ირჩევიან', () => {
+  const videos = [
+    vid({ id: 'pol', channelId: 'cp', score: 99, isPolitics: true }),
+    vid({ id: 'ok1', channelId: 'c1', score: 50 }),
+    vid({ id: 'ok2', channelId: 'c2', score: 40 })
+  ];
+  const picked = pickDaily({ videos, subs: new Map(), days: [], date: '2026-12-15', nowIso: NOW });
+  assert.deepEqual(picked, ['ok1', 'ok2']);
+});
+test('select: pickWeekly — პოლიტიკური ვიდეოები არ ირჩევიან', () => {
+  const videos = [
+    vid({ id: 'pol', channelId: 'cp', score: 99, isPolitics: true }),
+    vid({ id: 'ok1', channelId: 'c1', score: 50 })
+  ];
+  const picked = pickWeekly({ videos, subs: new Map(), days: [], weeks: [], monday: '2026-12-14', nowIso: NOW });
+  assert.deepEqual(picked, ['ok1']);
+});

@@ -38,7 +38,7 @@ History: days keeps the last 3650 days, weeks the last 520; older versions remai
 - Freshness tiers inside each band: prefer videos published within 30 days, then 90, then 180, then any age; quality score decides inside a tier.
 - Cooldowns: daily picks do not return for 30 days (60 days in the 10-50k band); weekly picks exclude the last 14 days of daily/weekly lists.
 - List order is band-grouped (hidden first, then larger bands), quality-sorted inside a band.
-- isPolitics is a keyword/channel heuristic (rules in data/politics.json: Georgian word stems matched at word start on title+channel, phrases, channel list). The PWA can hide politics videos client-side (localStorage key sg.nopolitics).
+- isPolitics is a keyword/channel heuristic (rules in data/politics.json: Georgian word stems matched at word start on title+channel, phrases, channel list). Politics videos are never picked into the daily ten or weekly twenty; they stay in the archive, where the PWA can hide them client-side (localStorage key sg.nopolitics).
 
 ## Pages (hash routes)
 

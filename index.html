@@ -22,12 +22,12 @@
   <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="css/reset.css?v=1">
   <link rel="stylesheet" href="css/tokens.css?v=2">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="საგანძური">
   <script src="js/theme.js?v=1" defer></script>
-  <script src="js/app.js?v=5" defer></script>
+  <script src="js/app.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">მთავარ შიგთავსზე გადასვლა</a>
@@ -49,6 +49,17 @@
     <a href="#/archive" data-route="archive">არქივი</a>
     <a href="#/how" data-route="how">მეთოდი</a>
   </nav>
+  <dialog id="player-dialog" class="player-dialog" aria-labelledby="player-title">
+    <div class="player-head">
+      <h2 id="player-title" class="player-title"></h2>
+      <button id="player-close" class="player-close" type="button">დახურვა</button>
+    </div>
+    <div id="player-stage" class="player-stage"></div>
+    <div class="player-foot">
+      <span id="player-meta" class="player-meta"></span>
+      <a id="player-out" class="player-out" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube-ზე გახსნა</a>
+    </div>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

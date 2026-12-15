@@ -16,7 +16,10 @@
     emptySearch: 'ვერაფერი მოიძებნა.',
     why: 'რატომ ეს ვიდეო?',
     score: 'ხარისხის ქულა',
-    watch: 'ნახვა YouTube-ზე',
+    watch: 'უყურე აქ',
+    watchOut: 'YouTube-ზე გახსნა',
+    closeLabel: 'დახურვა',
+    playLabel: 'ვიდეოს ჩართვა',
     all: 'ყველა',
     offline: 'ინტერნეტი არ არის — ნაჩვენებია ბოლოს შენახული ვერსია',
     stale: 'დღევანდელი განახლება ჯერ არ მოსულა — ნაჩვენებია ბოლო ხუთეული.',
@@ -101,22 +104,105 @@
     return { why: why, btn: whyBtn };
   }
 
+  function svgPlay() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M8 5v14l11-7z');
+    path.setAttribute('fill', 'currentColor');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function playOnClick(v) {
+    return function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openPlayer(v);
+    };
+  }
+
+  function playButton(v) {
+    return h('button', {
+      type: 'button', className: 'play-hit', 'aria-label': COPY.playLabel + ': ' + v.title,
+      onclick: function () { openPlayer(v); }
+    }, [
+      h('span', { className: 'play-badge' }, [svgPlay()])
+    ]);
+  }
+
+  function openPlayer(v) {
+    var dlg = document.getElementById('player-dialog');
+    if (!dlg) { window.open(watchUrl(v), '_blank', 'noopener'); return; }
+    document.getElementById('player-title').textContent = v.title;
+    document.getElementById('player-meta').textContent = channelTitle(v) + ' \u00b7 ' + COPY.score + ' ' + v.score;
+    var out = document.getElementById('player-out');
+    out.href = watchUrl(v);
+    out.textContent = COPY.watchOut;
+    var stage = document.getElementById('player-stage');
+    stage.replaceChildren();
+    var iframe = document.createElement('iframe');
+    iframe.className = 'player-frame';
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    iframe.title = v.title;
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    stage.appendChild(iframe);
+    if (typeof dlg.showModal === 'function') {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+    var closeBtn = document.getElementById('player-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closePlayer() {
+    var dlg = document.getElementById('player-dialog');
+    if (!dlg) return;
+    var stage = document.getElementById('player-stage');
+    if (stage) stage.replaceChildren();
+    if (dlg.open && typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
+  }
+
+  function initPlayer() {
+    var dlg = document.getElementById('player-dialog');
+    if (!dlg) return;
+    var closeBtn = document.getElementById('player-close');
+    if (closeBtn) {
+      closeBtn.textContent = COPY.closeLabel;
+      closeBtn.addEventListener('click', closePlayer);
+    }
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closePlayer(); });
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); closePlayer(); });
+    dlg.addEventListener('close', function () {
+      var stage = document.getElementById('player-stage');
+      if (stage) stage.replaceChildren();
+    });
+  }
+
   function heroCard(v) {
     var pair = whyPair(v);
     return h('article', { className: 'card-hero' }, [
       h('div', { className: 'hero-media' }, [
         h('img', { className: 'hero-img', src: 'img/thumbs/' + encodeURIComponent(v.id) + '.jpg', alt: '', width: '480', height: '360', loading: 'eager', decoding: 'async' }),
-        h('span', { className: 'hero-no', text: '\u2116' + '1' })
+        h('span', { className: 'hero-no', text: '\u2116' + '1' }),
+        playButton(v)
       ]),
       h('div', { className: 'hero-body' }, [
         h('p', { className: 'hero-kicker', text: categoryLabel(v.category) + ' \u00b7 ' + channelTitle(v) }),
         h('h2', { className: 'hero-title' }, [
-          h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title })
+          h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) })
         ]),
         h('div', { className: 'hero-meta' }, [
           h('span', { className: 'score-badge', text: COPY.score + ' ' + v.score }),
           pair.btn,
-          h('a', { className: 'btn-primary', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: COPY.watch })
+          h('a', { className: 'btn-primary', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: COPY.watch, onclick: playOnClick(v) })
         ]),
         pair.why
       ])
@@ -128,12 +214,13 @@
     return h('article', { className: 'card-mini' }, [
       h('div', { className: 'mini-media' }, [
         h('span', { className: 'mini-no', text: '\u2116' + rank }),
-        h('img', { className: 'mini-img', src: 'img/thumbs/' + encodeURIComponent(v.id) + '.jpg', alt: '', width: '480', height: '360', loading: 'lazy', decoding: 'async' })
+        h('img', { className: 'mini-img', src: 'img/thumbs/' + encodeURIComponent(v.id) + '.jpg', alt: '', width: '480', height: '360', loading: 'lazy', decoding: 'async' }),
+        playButton(v)
       ]),
       h('div', { className: 'mini-body' }, [
         h('p', { className: 'mini-kicker', text: categoryLabel(v.category) }),
         h('h3', { className: 'mini-title' }, [
-          h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title })
+          h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) })
         ]),
         h('p', { className: 'card-channel', text: channelTitle(v) }),
         h('div', { className: 'mini-row' }, [
@@ -141,7 +228,7 @@
           pair.btn
         ]),
         pair.why,
-        h('a', { className: 'btn-primary', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: COPY.watch })
+        h('a', { className: 'btn-primary', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: COPY.watch, onclick: playOnClick(v) })
       ])
     ]);
   }
@@ -285,6 +372,8 @@
     ]));
     root.appendChild(h('h2', { className: 'section-title', text: 'როგორ ნაწილდება' }));
     root.appendChild(p('ყოველ დღეს ირჩევა ხუთი საუკეთესო ვიდეო — ერთი არხიდან მაქსიმუმ ერთი. ნაჩვენები ვიდეო 60 დღის განმავლობაში აღარ ბრუნდება ხუთეულში. ორშაბათს ირჩევა კვირის ათი რჩეული. კვირის რჩეულში ვიდეო 14 დღის განმავლობაში აღარ მეორდება.', 'how-block'));
+    root.appendChild(h('h2', { className: 'section-title', text: 'სად ვუყუროთ' }));
+    root.appendChild(p('ვიდეო იხსნება აქ, ჩაშენებული YouTube-ის პლეერით — ის იტვირთება მხოლოდ თქვენი დაჭერის შემდეგ.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'რატომ არა ნახვები?' }));
     root.appendChild(p('მილიონი ნახვა არ ნიშნავს, რომ ვიდეო კარგია — ის მხოლოდ იმას ნიშნავს, რომ ბევრმა ნახა. ჩვენ ვეძებთ მათ, ვინც ცოტამ იცის, მაგრამ ძალიან შეაფასა.', 'how-block'));
     root.appendChild(p('განახლდა: ' + fmtDate(state.snapshot.generatedAt ? tbilisiDay(state.snapshot.generatedAt) : todayStr()), 'muted'));
@@ -342,6 +431,7 @@
       try { snap = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { snap = null; }
     }
     if (!snap) snap = { videos: [], days: [], weeks: [], channels: [], categories: [] };
+    initPlayer();
     hydrate(snap);
     showRoute();
     if (offline) showToast(COPY.offline);

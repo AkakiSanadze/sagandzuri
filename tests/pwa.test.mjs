@@ -61,3 +61,14 @@ test('theme colors: manifest matches index theme-color metas', () => {
   assert.equal(manifest.theme_color, light);
   assert.equal(manifest.background_color, dark);
 });
+
+test('player: CSP allows the youtube-nocookie frame and dialog markup exists', () => {
+  const html = read('index.html');
+  const vercel = JSON.stringify(JSON.parse(read('vercel.json')));
+  assert.ok(vercel.includes('frame-src https://www.youtube-nocookie.com'), 'CSP frame-src for youtube-nocookie missing');
+  assert.ok(html.includes('id="player-dialog"'), 'player dialog missing');
+  assert.ok(html.includes('id="player-stage"'), 'player stage missing');
+  const app = read('js/app.js');
+  assert.ok(app.includes('https://www.youtube-nocookie.com/embed/'), 'embed URL missing in app.js');
+  assert.ok(app.includes('showModal()'), 'dialog showModal missing in app.js');
+});

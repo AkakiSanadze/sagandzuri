@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const { georgianRatio } = require('../lib/geo');
 const { parseFeed } = require('../lib/feed');
 
@@ -36,25 +37,32 @@ function parseSubs(text) {
 }
 
 async function fetchText(url) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': UA, 'Accept-Language': 'ka,en;q=0.7' },
-    signal: AbortSignal.timeout(25000)
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.text();
+  try {
+    const out = execFileSync('curl', ['-sS', '-L', '--max-time', '25', '-A', UA,
+      '-H', 'Accept-Language: ka,en;q=0.7', '-b', 'CONSENT=YES+cb; SOCS=CAI', url],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+    if (!out || out.length < 500) throw new Error('empty response');
+    return out;
+  } catch (e) {
+    throw new Error('curl: ' + String((e && e.stderr) || (e && e.message) || e).slice(0, 140));
+  }
 }
 
 async function main() {
   const found = new Map();
   for (const [cat, q] of QUERIES) {
     const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '&sp=EgIQAg%3D%3D';
-    const html = await fetchText(url);
     let added = 0;
-    for (const m of html.matchAll(/"channelId":"(UC[A-Za-z0-9_-]{22})"/g)) {
-      if (!found.has(m[1])) { found.set(m[1], new Set()); added++; }
-      found.get(m[1]).add(cat);
+    try {
+      const html = await fetchText(url);
+      for (const m of html.matchAll(/"channelId":"(UC[A-Za-z0-9_-]{22})"/g)) {
+        if (!found.has(m[1])) { found.set(m[1], new Set()); added++; }
+        found.get(m[1]).add(cat);
+      }
+    } catch (e) {
+      console.log('query FAIL', e.message, 'total', found.size);
     }
-    console.log('query', q, '→ +' + added, 'total', found.size);
+    console.log('query OK +' + added, 'total', found.size);
     await sleep(400);
   }
   const ids = [...found.keys()].slice(0, 450);

@@ -1,0 +1,279 @@
+query OK +20 total 20
+query OK +20 total 40
+query OK +17 total 57
+query OK +15 total 72
+query OK +0 total 72
+query OK +23 total 95
+query OK +16 total 111
+query OK +20 total 131
+query OK +18 total 149
+query OK +23 total 172
+query OK +9 total 181
+query OK +18 total 199
+query OK +21 total 220
+query OK +5 total 225
+query OK +184 total 409
+query OK +6 total 415
+query OK +21 total 436
+query OK +10 total 446
+query OK +15 total 461
+query OK +20 total 481
+query OK +22 total 503
+query OK +16 total 519
+query OK +18 total 537
+query OK +13 total 550
+query OK +19 total 569
+query OK +18 total 587
+query OK +13 total 600
+query OK +18 total 618
+query OK +19 total 637
+query OK +19 total 656
+query OK +20 total 676
+query OK +17 total 693
+query OK +18 total 711
+query OK +21 total 732
+query OK +17 total 749
+checked 1 | პირველი არხი #ტელესკოლა | subs 64100 | ka 0.98
+checked 2 | GANATLEBA TV | subs 55600 | ka 0.98
+checked 3 | ჩვენი ქართული ენა | subs 178 | ka 0.98
+checked 4 | Millennium School • ათასწლეულის სკოლა | subs 138 | ka 1.00
+checked 5 | ქართველთა დიდი გაერთიანება | subs 7580 | ka 1.00
+checked 6 | ხელოვნება ქართულად | subs 4130 | ka 1.00
+checked 7 | ქართული კულტურა | subs 1550 | ka 1.00
+checked 8 | Teach ge | subs 1160 | ka 0.69
+checked 9 | ერთი წუთი ანდრიასთან | subs 54 | ka 1.00
+checked 10 | GEOPOLYGLOTS | subs 19 | ka 1.00
+checked 11 | Nana Shavtvaladze | subs 107 | ka 1.00
+checked 12 | Grammar city - Learn georgian | subs 9 | ka 0.00
+checked 13 | Learn Georgian | subs 14 | ka 0.00
+checked 14 | Learn Georgian in English p&#39;arask&#39;evia! | subs 2150 | ka 0.83
+checked 15 | NANA MIKHANASHVILI | subs 13 | ka 0.97
+checked 16 | გაკვეთილები მარტივად | subs 34 | ka 0.99
+checked 17 | gurcuorg | subs 2490 | ka 0.00
+checked 18 | Georgian-Arabic Academy | subs 352 | ka 0.50
+checked 19 | Gvantsa&#39;s Podcast・გვანცას პოდკასტი | subs 31400 | ka 0.95
+checked 20 | TeachandLearnGeorgia | subs 28 | ka 0.00
+checked 21 | ქართული ლექცია - ერის განძია | subs null | ka 1.00
+checked 22 | Qbit • ქუბიტი | subs 2740 | ka 0.89
+checked 23 | იტალიური ენა con ნანა ლომია | subs 1840 | ka 0.56
+checked 24 | Textual and Editorial Studies | subs 5 | ka 0.49
+checked 25 | ზამთრის სკოლა | subs 172 | ka 1.00
+checked 26 | GeolibTV | subs 994 | ka 0.97
+checked 27 | უახლესი ისტორიის ცენტრი | subs 990 | ka 0.99
+checked 28 | Anna Meskhi | subs 33 | ka 1.00
+checked 29 | HELP COMPATRIOTS | subs 30 | ka 1.00
+checked 30 | Salome Phachuashvili | subs 15 | ka 1.00
+checked 31 | Irina Lobzhanidze / ირინა ლობჟანიძე | subs 322 | ka 1.00
+checked 32 | BU_ portal | subs 879 | ka 1.00
+checked 33 | ILUJeeen | subs 11 | ka 0.95
+checked 34 | NGOHeritage for Future | subs 339 | ka 1.00
+checked 35 | ქართველური ცივილიზაცია | subs 117 | ka 0.89
+checked 36 | Beglari85 | subs 65 | ka 1.00
+checked 37 | iana torchinava | subs 6 | ka 0.97
+checked 38 | Tekla Kobakhidze | subs 80 | ka 0.98
+checked 39 | ISSA 2000 | subs 59 | ka 0.52
+checked 40 | Georgian Wine Guild • ქართული ღვინის გილდია | subs 199 | ka 0.99
+checked 41 | Math For All – მათემატიკა ქართულად | subs 775 | ka 1.00
+checked 42 | kif&#39;s Math | subs 1810 | ka 0.60
+checked 43 | tikas matematika | subs 402 | ka 0.63
+checked 44 | Khan Academy Georgian | subs 33200 | ka 1.00
+checked 45 | FoxPrep | subs 9 | ka 1.00
+checked 46 | Bs Laboratory | subs 265 | ka 0.63
+checked 47 | Ph19 | subs 398 | ka 0.99
+checked 48 | Dedas Skola დედას სკოლა | subs 12000 | ka 0.79
+checked 49 | ცოდნის კოდი | subs 36 | ka 0.80
+checked 50 | Knowledge Equals Power | subs 661 | ka 0.99
+checked 51 | LiziTv | subs 76 | ka 0.85
+checked 52 | Brantso - ბრანცო | subs 9160 | ka 1.00
+checked 53 | Eliso Janelidze | subs 21 | ka 1.00
+checked 54 | Junior Tsu | subs 214 | ka 0.88
+checked 55 | ჯიბე | Jibe | subs 3 | ka 0.94
+checked 56 | ევროპული განათლების პროგრამა ნაუტილუსი | subs 61 | ka 0.93
+checked 57 | მეცადინე TV | subs 1000 | ka 0.40
+checked 58 | მეცნიერება უკეთესი მომავლისათვის | subs 4300 | ka 0.90
+checked 59 | Georgian science • ქართული მეცნიერება | subs 6 | ka 1.00
+checked 60 | MinutePhysics &amp; MinuteEarth • ქართულად © | subs 5930 | ka 0.62
+checked 61 | ბიოლოგია მარტივად • Easy Bio | subs 1030 | ka 0.90
+checked 62 | გოჭი პეპა ქართულად | subs 56 | ka 1.00
+checked 63 | რეალური მეცნიერება (კახა ღლონტი) | subs 180 | ka 1.00
+checked 64 | ქსელური ინჟინერია | subs 257 | ka 0.00
+checked 65 | ელექტრომაგნიტური სპექტრი | subs 868 | ka 0.94
+checked 66 | გრავიტაცია | subs 9 | ka 1.00
+checked 67 | SharpenDev | subs 1680 | ka 0.73
+checked 68 | Zuka Sirbiladze | subs 120 | ka 1.00
+checked 69 | სივრცე-დრო | subs 9070 | ka 1.00
+checked 70 | ქართული კარაოკე | subs 13 | ka 0.40
+checked 71 | მოლეკულური სამყარო | subs 180 | ka 1.00
+checked 72 | საოცარი სამყარო | subs 2 | ka 1.00
+checked 73 | ქართული მუსიკა ვინილზე / Georgian Music On Vinyl | subs 25400 | ka 1.00
+checked 74 | ახალი ქართული სიმღერები | subs 11400 | ka 0.66
+checked 75 | PANDURI | ქართული მუსიკა | subs 306 | ka 0.43
+checked 76 | ქართული სიმღერები | G-Studio | subs 6350 | ka 0.59
+checked 77 | Georgian Voices / ქართული ხმები | subs 30100 | ka 0.55
+checked 78 | ქართული კარაოკე  - Georgian Karaoke | subs 20600 | ka 0.72
+checked 79 | ქართული AI სიმღერა | subs 54900 | ka 0.67
+checked 80 | ქართული მელოდიები - Georgian melodies | subs 1670 | ka 0.82
+checked 81 | ქართული მუსიკის საუკეთესო საიტი Georgian music | subs 51500 | ka 0.60
+checked 82 | AERY | subs 5 | ka 0.46
+checked 83 | ,,ქართული გენი&quot; Georgian Folk Song | subs 349 | ka 0.83
+checked 84 | karaoke ქართული სიმღერების კარაოკე - karaoke | subs 1840 | ka 0.91
+checked 85 | 2MUZA | subs 35200 | ka 1.00
+checked 86 | Ensemble Kartuli | subs 92 | ka 0.63
+checked 87 | სტუდია ფლეილისტი | subs 36700 | ka 1.00
+checked 88 | Ai სიმღერები | subs 41300 | ka 0.80
+checked 89 | GeorgianSongs | subs 136 | ka 0.25
+checked 90 | მუსიკა შენთვის Official | subs 4430 | ka 0.76
+checked 91 | Fotine - ფოტინე | subs 510 | ka 0.81
+checked 92 | ქართული სიმღერები - Qartuli simgerebi | subs 4 | ka 1.00
+checked 93 | Georgian Folk — თემა | subs null | ka 0.00
+checked 94 | Georgian Music — თემა | subs 59 | ka 0.00
+checked 95 | Georgian music | subs 377 | ka 0.91
+checked 96 | ქართული სიმღერები | subs 3340 | ka 0.74
+checked 97 | ჯგუფი ურსა — თემა | subs 15100 | ka 0.00
+checked 98 | ქართული სიმღერები | subs 5 | ka 0.60
+checked 99 | ქართული სიმღერები 2026 | subs 3 | ka 0.82
+checked 100 | ქართული სიმღერები | subs 78 | ka 1.00
+checked 101 | ქართული სიმღერები | subs 4 | ka 1.00
+checked 102 | ქართული სიმღერები | subs null | ka 1.00
+checked 103 | ქართული სიმღერები | subs null | ka 1.00
+checked 104 | ქართული სიმღერები | subs 5 | ka 1.00
+checked 105 | ქართული სიმღერები | subs 509 | ka 1.00
+checked 106 | ქართული სიმღერები | subs 7 | ka 1.00
+checked 107 | ქართული სიმღერები | Georgian songs | subs 2 | ka 0.88
+checked 108 | ქართული სიმღერები / Qartuli Simgerebi | subs 424 | ka 0.00
+checked 109 | ახალი ქართული სიმღერები | subs 8760 | ka 0.59
+checked 110 | ქართული სიმღერები - Georgian songs | subs 953 | ka 0.85
+checked 111 | ქართული სიმღერები | subs null | ka 0.91
+checked 112 | Georgian Rock Ballads | subs 1090 | ka 0.40
+checked 113 | ZE | subs 17 | ka 0.87
+checked 114 | Rocky &amp; Gukka | როკი და გუკა | subs 6 | ka 1.00
+checked 115 | Whscrow Music | subs 13 | ka 0.27
+checked 116 | თუმანი | subs 140 | ka 0.77
+checked 117 | SAGIJETI TV | subs 13 | ka 1.00
+checked 118 | Megrelian  Folk Rock | subs 68 | ka 0.28
+checked 119 | SilverSwanStudio | subs 242 | ka 0.59
+checked 120 | ახალი ქართული მუსიკა | subs 39 | ka 1.00
+checked 121 | AIMusic | subs 5 | ka 0.80
+checked 122 | giorgi khachidze | subs 3 | ka 1.00
+checked 123 | Skeleton The Band | subs 2240 | ka 0.49
+checked 124 | ქართული სიმღერები—შენს რიტმზე აწყობილი. AI მუსიკა | subs 1080 | ka 0.40
+checked 125 | ახალი პლანეტა (Ge) | subs 400 | ka 0.58
+checked 126 | Rhaitmy • ქართული სიმღერები • | subs 80 | ka 0.85
+checked 127 | RTaxLeR | subs 129 | ka 0.59
+checked 128 | GeoMusic Sturu | subs 2480 | ka 0.80
+checked 129 | სტუდია &quot;მახე&quot; Studio &quot;makhe&quot; Official studio | subs 1050 | ka 0.36
+checked 130 | Mikheil Pachkoria | subs 94 | ka 0.38
+checked 131 | Ramazi Kurtanidze | subs 16 | ka 0.17
+checked 132 | ქართული ფოლკლორი | subs 7670 | ka 1.00
+checked 133 | ფოლკლორის ცენტრი • Folklore Centre | subs 7320 | ka 1.00
+checked 134 | ქართული ფოლკლორი | subs 1 | ka 0.50
+checked 135 | ქართული ფოლკლორი | subs 48 | ka 0.42
+checked 136 | Georgian Folklore ქართული ფოლკლორი | subs 14 | ka 1.00
+checked 137 | ქართული ფოლკლორი ( კახა ხერხაძე ) | subs 101 | ka 1.00
+checked 138 | ქართული ფოლკლორი | subs 494 | ka 1.00
+checked 139 | ქართული ფოლკლორი ~ Georgian Folks | subs 1 | ka 0.82
+checked 140 | GAGRELI | Georgian folk | subs 664 | ka 0.00
+checked 141 | Lasha Turkadze | subs 1 | ka 1.00
+checked 142 | ქართული ტრადიციული მუსიკა - Georgian folk music | subs 152 | ka 0.93
+checked 143 | chub1na.ge | subs 83100 | ka 0.46
+checked 144 | Intim ge | subs 1 | ka 1.00
+checked 145 | Geovibe | subs 8 | ka 0.72
+checked 146 | Ensemble aseuli | subs 79 | ka 1.00
+checked 147 | ფოლკლორული მემკვიდრეობა / Folkloric Heritage | subs 130 | ka 0.44
+checked 148 | ლილი - Lilly Georgian Singer | subs 1490 | ka 0.50
+checked 149 | dato 12 | subs 19300 | ka 0.75
+checked 150 | ქართული იუმორი | subs 2740 | ka 1.00
+checked 151 | ქართული იუმორი | subs 1690 | ka 0.40
+checked 152 | სამკურნალო იუმორი | subs 14600 | ka 0.57
+checked 153 | ქართული იუმორი • Georgian Humor | subs 4290 | ka 1.00
+checked 154 | ქართული იუმორი | subs 532 | ka 0.62
+checked 155 | ქართული იუმორი | subs 303 | ka 0.79
+checked 156 | ჩაიცინეთ! | subs 494 | ka 1.00
+checked 157 | როგორ ხარ? | subs 140000 | ka 0.78
+checked 158 | Rati Kavelashvili | subs 48100 | ka 0.71
+checked 159 | AI Gverdi | subs 3990 | ka 0.66
+checked 160 | CLIPFORGE | subs 206 | ka 0.61
+checked 161 | ChvenVertobit | subs 1 | ka 1.00
+checked 162 | Derefani • დერეფანი | subs 785 | ka 1.00
+checked 163 | მწარე იუმორი | subs 5 | ka 1.00
+checked 164 | ახალი ნიანგი | New crocodile | subs 347 | ka 1.00
+checked 165 | MISHA TSINTSADZE | subs 121000 | ka 0.61
+checked 166 | Paata Guliashvili Comedy Theater | subs 146 | ka 0.93
+checked 167 | სატირა | subs 17 | ka 0.92
+checked 168 | Sonic Flow | subs 4060 | ka 0.80
+checked 169 | აკა ცუკია / Aka Tsukia | subs 590 | ka 0.94
+checked 170 | Ten Cows Enterprises | subs 1 | ka 0.00
+checked 171 | Marvis | subs 1 | ka 0.00
+checked 172 | Septic Hero &amp; Doodoo | subs 12 | ka 0.00
+checked 173 | ოქტოპუსი / Octopus | subs 260000 | ka 0.93
+checked 174 | netman | subs 76 | ka 0.00
+checked 175 | @For smartphones only ! | subs 374 | ka 0.89
+checked 176 | AirFo-აირფო | subs 3260 | ka 0.80
+checked 177 | საბა ლეკვეიშვილი | subs 1260 | ka 1.00
+checked 178 | Go Lets Play | subs 215000 | ka 0.81
+checked 179 | emma &amp; georgia | subs 2590000 | ka 0.00
+checked 180 | Sharmila George | subs 3310000 | ka 0.00
+checked 181 | PRASS Drawing | subs 2300000 | ka 0.00
+checked 182 | Comedy Group | კომედი ჯგუფი | subs 814000 | ka 1.00
+checked 183 | პირველი არხი - სერიალები | subs 108000 | ka 0.00
+checked 184 | ქართული ლიგა | subs 2160 | ka 0.99
+checked 185 | Turkuli Serialebi | subs 14200 | ka 0.46
+checked 186 | რიო გრანდე | subs 31800 | ka 1.00
+checked 187 | Funny Videos Смешные видео | subs 36700 | ka 0.34
+checked 188 | კვირაში ერთხელ • მიშა მშვილდაძესთან | subs 48300 | ka 1.00
+checked 189 | GDS | subs 82800 | ka 1.00
+checked 190 | ორპირი ქარი | subs 4540 | ka 0.88
+checked 191 | ნათია და ნათია | subs 33200 | ka 1.00
+checked 192 | ქართული ლიგა | subs 14400 | ka 0.99
+checked 193 | Kompiuteri | subs 10300 | ka 0.76
+checked 194 | ქართული ლიგა | subs 2210 | ka 1.00
+checked 195 | Webertela | subs 726 | ka 0.97
+checked 196 | Sulguguni | subs 2770 | ka 0.91
+checked 197 | Step by Step | subs 3810 | ka 1.00
+checked 198 | Georgian comedy - ქართული კომედია | subs 13 | ka 0.60
+checked 199 | Georgian Tanase | subs 33 | ka 0.00
+checked 200 | GT • &quot;ჯორჯიან თაიმსის&quot; დოკუმენტური ფილმები | subs 9150 | ka 1.00
+checked 201 | პირველი არხი - ფილმები | subs 34000 | ka 0.96
+checked 202 | Toma Chagelishvili | subs 99100 | ka 1.00
+checked 203 | ქართული ფილმები | subs 1670 | ka 1.00
+checked 204 | ტელევიზია ქართული | subs 38 | ka 1.00
+checked 205 | #ქართული კინო-საგანძური 🇬🇪 | subs 2130 | ka 1.00
+checked 206 | Dachi Brokishvili | subs 1450 | ka 0.72
+checked 207 | Tamari Gamkrelidze | subs 22 | ka 1.00
+checked 208 | anzor katamadze | subs 56 | ka 1.00
+checked 209 | Shalva Shubladze | subs 64 | ka 1.00
+checked 210 | Givi Films Kaleodoscope | subs 4550 | ka 0.71
+checked 211 | სინემატოგრაფი_cinematography | subs 130 | ka 1.00
+checked 212 | George Kakhaber | subs 2720 | ka 1.00
+checked 213 | NET. Documentary | subs 214000 | ka 0.00
+checked 214 | DocuBox Polska | subs 545 | ka 0.00
+checked 215 | Gravitas Documentaries | subs 227000 | ka 0.00
+checked 216 | nika kiladze | subs 1160 | ka 0.91
+checked 217 | Notre Terre | subs 126000 | ka 0.00
+checked 218 | Aleeditz | subs 328 | ka 0.00
+checked 219 | Rhetrix | Public Speaking | subs 11 | ka 0.00
+checked 220 | 💸Kinslee fr💸 | subs 17 | ka 0.00
+checked 221 | ქართული ფენომენი | subs 874 | ka 0.00
+checked 222 | ამოუცნობი | subs 9 | ka 1.00
+checked 223 | ᲐᲦᲛᲨᲔᲜᲔᲑᲚᲝᲑᲘᲡ 9 ᲬᲔᲚᲘ | subs 1970 | ka 1.00
+checked 224 | Camala Production | subs 753 | ka 0.80
+checked 225 | Tbilisi International Festival of Literature | subs 80 | ka 1.00
+checked 226 | გააგრძელე საქართველოს ისტორია | subs 16300 | ka 1.00
+checked 227 | კარდუ | subs 81800 | ka 0.89
+checked 228 | საქართველოსა და მსოფლიოს ისტორია | subs 1690 | ka 1.00
+checked 229 | N.O. CHANNEL | subs 2620 | ka 0.63
+checked 230 | საქართველოს დაბადება | subs 76400 | ka 0.99
+checked 231 | EFCG • საქართველოს სახარების რწმენის ეკლესია | subs 10500 | ka 1.00
+checked 232 | საქართველოს ისტორია | subs 3 | ka 1.00
+checked 233 | საქართველოს ისტორია | subs 29 | ka 0.95
+checked 234 | ფენიქსის ერი | subs 2230 | ka 0.99
+checked 235 | Tit Vi | subs 4760 | ka 0.92
+checked 236 | ფაქტები - საქართველოს ისტორია | subs 128 | ka 0.97
+checked 237 | ყველაფრის ისტორია | subs 973 | ka 0.95
+checked 238 | მეტაისტორია | subs 17800 | ka 1.00
+checked 239 | საქართველოს ისტორია | subs 3 | ka 0.33
+checked 240 | საქართველოს ისტორია | subs 8 | ka 1.00
+checked 241 | საქართველოს ისტორია | subs null | ka 1.00
+checked 242 | ისტორია/History | subs 475 | ka 1.00
+checked 243 | Kairon XII | subs 730 | ka 0.72
+checked 244 | Gaagrdzele Istoria | subs 13100 | ka 0.78

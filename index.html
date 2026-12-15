@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ka" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>საგანძური — დამალული საუკეთესო ვიდეოები ქართულ იუთუბზე</title>
+  <meta name="description" content="დღეში ხუთი საუკეთესო დამალული ვიდეო ქართულ იუთუბზე — ხარისხის ქულით, არა ნახვებით.">
+  <meta name="theme-color" content="#f6eedd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#120d09" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://sagandzuri.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="საგანძური">
+  <meta property="og:description" content="დამალული საუკეთესო ვიდეოები ქართულ იუთუბზე — დღეში ხუთი, ხარისხის ქულით.">
+  <meta property="og:url" content="https://sagandzuri.vercel.app/">
+  <meta property="og:image" content="https://sagandzuri.vercel.app/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/reset.css?v=1">
+  <link rel="stylesheet" href="css/tokens.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="საგანძური">
+  <script src="js/theme.js?v=1" defer></script>
+  <script src="js/app.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">მთავარ შიგთავსზე გადასვლა</a>
+  <header class="topbar">
+    <a class="brand" href="#/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2z" fill="currentColor"/></svg>საგანძური</a>
+    <button id="theme-toggle" class="theme-toggle" type="button">თემა: სისტემური</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="view-home" class="view" aria-label="დღის ხუთეული"></section>
+    <section id="view-week" class="view" aria-label="კვირის რჩეული" hidden></section>
+    <section id="view-archive" class="view" aria-label="არქივი" hidden></section>
+    <section id="view-how" class="view" aria-label="როგორ ითვლება ქულა" hidden></section>
+  </main>
+  <nav class="tabbar" aria-label="ნავიგაცია">
+    <a href="#/" data-route="home">დღეს</a>
+    <a href="#/week" data-route="week">კვირა</a>
+    <a href="#/archive" data-route="archive">არქივი</a>
+    <a href="#/how" data-route="how">მეთოდი</a>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

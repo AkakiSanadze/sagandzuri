@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sagandzuri.vercel.app/sitemap.xml

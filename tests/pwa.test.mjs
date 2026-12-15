@@ -72,3 +72,10 @@ test('player: CSP allows the youtube-nocookie frame and dialog markup exists', (
   assert.ok(app.includes('https://www.youtube-nocookie.com/embed/'), 'embed URL missing in app.js');
   assert.ok(app.includes('showModal()'), 'dialog showModal missing in app.js');
 });
+
+test('how page: method copy matches current numbers', () => {
+  const app = read('js/app.js');
+  for (const s of ['2 000 ნახვა', '50 მოწონება', '5 ადგილი — 10 ათასამდე', '8 — 10 ათასამდე', '60 დღე', '30 დღე', '(მოწონება + 10)', '(ნახვა + 500)']) {
+    assert.ok(app.includes(s), 'missing method copy: ' + s);
+  }
+});

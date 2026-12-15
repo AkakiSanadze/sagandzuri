@@ -124,7 +124,8 @@ test('select: bandOf — ნახვების დიაპაზონებ
   assert.equal(bandOf(49999), 'm');
   assert.equal(bandOf(50000), 'l');
   assert.equal(bandOf(199999), 'l');
-  assert.equal(bandOf(200000), 'xl');
+  assert.equal(bandOf(200000), 'l');
+  assert.equal(bandOf(200001), 'xl');
 });
 test('select: pickDaily — შემადგენლობა 5+3+2 დიაპაზონების მიხედვით, xl დღეს არ ხვდება', () => {
   const videos = [];

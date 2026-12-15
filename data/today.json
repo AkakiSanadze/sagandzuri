@@ -1,6 +1,6 @@
 {
  "site": "https://sagandzuri.vercel.app",
- "generatedAt": "2026-12-15T13:52:11.112Z",
+ "generatedAt": "2026-12-15T15:44:20.340Z",
  "date": "2026-12-15",
  "count": 10,
  "items": [
@@ -19,10 +19,11 @@
     9999
    ],
    "score": 55,
-   "views": 6894,
+   "views": 6896,
    "likes": 262,
    "published": "2026-11-15T16:00:05+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=GnQvUx4HGGc",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/GnQvUx4HGGc.jpg"
   },
@@ -41,10 +42,11 @@
     9999
    ],
    "score": 48,
-   "views": 2286,
+   "views": 2288,
    "likes": 85,
    "published": "2026-12-05T11:11:55+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=TYBnZurT_sE",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/TYBnZurT_sE.jpg"
   },
@@ -67,6 +69,7 @@
    "likes": 62,
    "published": "2026-11-22T09:15:39+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=EQWUKRcaWTs",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/EQWUKRcaWTs.jpg"
   },
@@ -89,6 +92,7 @@
    "likes": 134,
    "published": "2026-11-25T17:02:49+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=CCIHWX6xgPE",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/CCIHWX6xgPE.jpg"
   },
@@ -107,10 +111,11 @@
     9999
    ],
    "score": 41,
-   "views": 3169,
-   "likes": 87,
+   "views": 3225,
+   "likes": 88,
    "published": "2026-12-08T17:42:18+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=AJUFxNQqnoY",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/AJUFxNQqnoY.jpg"
   },
@@ -129,10 +134,11 @@
     49999
    ],
    "score": 57,
-   "views": 31303,
+   "views": 31304,
    "likes": 1181,
    "published": "2026-11-24T14:39:32+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=WvOjorqRVJc",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/WvOjorqRVJc.jpg"
   },
@@ -151,34 +157,36 @@
     49999
    ],
    "score": 57,
-   "views": 21447,
-   "likes": 795,
+   "views": 21539,
+   "likes": 797,
    "published": "2026-12-12T08:00:19+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=Nck4TaaO9Pc",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/Nck4TaaO9Pc.jpg"
   },
   {
    "rank": 8,
-   "id": "bC-xGA05j34",
-   "title": "🛑 აზარტული თამაშები/ სანდრო რაქვიაშვილი VS.ზურა მახარაძე - LIVE ⭕️",
-   "channelId": "UCgy2eUnKm5c7Go6rAieewgw",
-   "channel": "TV 36",
-   "category": "business",
-   "categoryLabel": "ბიზნესი",
+   "id": "-SNlg0EtIsE",
+   "title": "მკვლელობა თუ სუიციდი? ლევან სულაშვილის საქმე | შენი ამბავი თაიასთან",
+   "channelId": "UC2nIMxSX3Uce7gnvAoFCC6g",
+   "channel": "შენი ამბავი • sheni ambavi",
+   "category": "podcast",
+   "categoryLabel": "პოდკასტი",
    "band": "m",
    "bandLabel": "10–50 ათასი",
    "bandRange": [
     10000,
     49999
    ],
-   "score": 36,
-   "views": 11695,
-   "likes": 216,
-   "published": "2026-12-11T17:53:14+00:00",
+   "score": 30,
+   "views": 30949,
+   "likes": 343,
+   "published": "2026-12-05T17:00:10+00:00",
    "isPolitics": false,
-   "url": "https://www.youtube.com/watch?v=bC-xGA05j34",
-   "thumb": "https://sagandzuri.vercel.app/img/thumbs/bC-xGA05j34.jpg"
+   "isGambling": false,
+   "url": "https://www.youtube.com/watch?v=-SNlg0EtIsE",
+   "thumb": "https://sagandzuri.vercel.app/img/thumbs/-SNlg0EtIsE.jpg"
   },
   {
    "rank": 9,
@@ -195,10 +203,11 @@
     200000
    ],
    "score": 65,
-   "views": 160131,
-   "likes": 7223,
+   "views": 160497,
+   "likes": 7233,
    "published": "2026-12-09T13:06:00+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=r90qxN9n51o",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/r90qxN9n51o.jpg"
   },
@@ -217,10 +226,11 @@
     200000
    ],
    "score": 45,
-   "views": 66992,
-   "likes": 1645,
+   "views": 67001,
+   "likes": 1644,
    "published": "2026-11-20T16:00:09+00:00",
    "isPolitics": false,
+   "isGambling": false,
    "url": "https://www.youtube.com/watch?v=gIRJIevy2lI",
    "thumb": "https://sagandzuri.vercel.app/img/thumbs/gIRJIevy2lI.jpg"
   }

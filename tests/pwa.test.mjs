@@ -99,6 +99,11 @@ test('how page: about section explains the project purpose and capabilities', ()
   assert.ok(how.indexOf('პროექტის შესახებ') < how.indexOf('ხარისხის ქულა'), 'about section must come before the score section');
 });
 
+test('how page: method copy says gambling videos are excluded from daily and weekly picks', () => {
+  const app = read('js/app.js');
+  assert.ok(app.includes('აზარტული თამაშების თემატიკის ვიდეო არ არის'), 'how copy must say gambling videos are not picked');
+});
+
 test('css variables: every var(--*) in style.css is defined in tokens.css', () => {
   const tokens = read('css/tokens.css');
   const style = read('css/style.css');

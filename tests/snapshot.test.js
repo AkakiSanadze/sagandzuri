@@ -42,6 +42,12 @@ test('snapshot: ჩავარდნილი feed ძველ ვიდეო
   assert.ok(second.videos.some((v) => v.id === 'v1'));
   assert.ok(second.videos.some((v) => v.id === 'v9'));
 });
+test('snapshot: აზარტული თამაშების ვიდეო აღინიშნება და ათეულში არ ხვდება', () => {
+  const feeds = new Map(CFG2.channels.map((c, i) => [c.id, { entries: [entry('g' + i, { title: 'აზარტული თამაშები LIVE', views: 20000, likes: 300 })] }]));
+  const snap = mergeSnapshot(null, feeds, CFG2, NOW);
+  assert.ok(snap.videos.every((v) => v.isGambling === true));
+  assert.ok(snap.days.every((d) => d.videoIds.length === 0));
+});
 test('snapshot: სტატისტიკა ახლდება, firstSeen უცვლელია, იმავე დღის ათეული ორჯერ არ ემატება', () => {
   const feeds = new Map([['c1', { entries: [entry('v1'), entry('v2'), entry('v3'), entry('v4'), entry('v5')] }]]);
   const first = mergeSnapshot(null, feeds, CFG2, '2026-12-15T06:00:00.000Z');

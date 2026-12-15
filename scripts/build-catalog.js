@@ -4,6 +4,7 @@ const path = require('node:path');
 const { parseFeed } = require('../lib/feed');
 const { mergeSnapshot } = require('../lib/snapshot');
 const { loadRules } = require('../lib/politics');
+const { loadRules: loadGamblingRules } = require('../lib/gambling');
 const { buildAgentExports } = require('../lib/export');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -81,7 +82,7 @@ async function main() {
   });
 
   const nowIso = new Date().toISOString();
-  const snap = mergeSnapshot(prev, feeds, cfg, nowIso, loadRules());
+  const snap = mergeSnapshot(prev, feeds, cfg, nowIso, loadRules(), loadGamblingRules());
 
   const referenced = new Set();
   snap.days.slice(-30).forEach((d) => d.videoIds.forEach((id) => referenced.add(id)));
@@ -113,6 +114,7 @@ async function main() {
     videos: snap.videos.length,
     gems: snap.videos.filter((v) => v.isGem).length,
     politics: snap.videos.filter((v) => v.isPolitics).length,
+    gambling: snap.videos.filter((v) => v.isGambling).length,
     days: snap.days.length,
     today: today && today.date,
     todayIds: today && today.videoIds,

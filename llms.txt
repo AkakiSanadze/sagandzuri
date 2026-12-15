@@ -18,12 +18,12 @@ Updated: daily at 06:00 Asia/Tbilisi (02:00 UTC) via GitHub Actions; outputs are
 
 ## Item fields (today.json / week.json)
 
-rank, id (YouTube video id), title, channelId, channel, category (channel category id), categoryLabel (Georgian), band (s | m | l | xl), bandLabel (Georgian), bandRange ([min, max] views), score (0-100), views, likes, published (ISO 8601), isPolitics (boolean heuristic), url (https://www.youtube.com/watch?v=<id>), thumb (absolute thumbnail URL).
+rank, id (YouTube video id), title, channelId, channel, category (channel category id), categoryLabel (Georgian), band (s | m | l | xl), bandLabel (Georgian), bandRange ([min, max] views), score (0-100), views, likes, published (ISO 8601), isPolitics (boolean heuristic), isGambling (boolean heuristic), url (https://www.youtube.com/watch?v=<id>), thumb (absolute thumbnail URL).
 
 ## Snapshot schema (data/snapshot.json)
 
 version, generatedAt, channelCount, categories[{id,label}], channels[{id,title,category,subs}],
-videos[{id,title,channelId,channelTitle,category,published,views,likes,isShort,firstSeen,lastSeen,score,smoothedRate,ratioScore,confidenceScore,isGem,isPolitics}],
+videos[{id,title,channelId,channelTitle,category,published,views,likes,isShort,firstSeen,lastSeen,score,smoothedRate,ratioScore,confidenceScore,isGem,isPolitics,isGambling}],
 days[{date,videoIds[]}], weeks[{weekStart,videoIds[]}].
 History: days keeps the last 3650 days, weeks the last 520; older versions remain in git history.
 
@@ -32,13 +32,14 @@ History: days keeps the last 3650 days, weeks the last 520; older versions remai
 - score = round(100 * (0.8 * ratioScore + 0.2 * confidenceScore));
   ratioScore = min(1, ((likes + 10) / (views + 500)) / 0.08);
   confidenceScore = min(1, log10(likes + 1) / log10(501)).
-- Pick eligibility (hard minima): at least 2000 views, 50 likes, published at least 72 hours ago, not a Short.
+- Pick eligibility (hard minima): at least 2000 views, 50 likes, published at least 72 hours ago, not a Short, not politics, not gambling.
 - Videos compete only within their view band. Daily ten quotas: 5 from 2000-9999 views, 3 from 10000-49999, 2 from 50000-200000; nothing above 200000 in the daily ten. Weekly twenty quotas: 8 + 6 + 4 + 2 (last 2 above 200000).
 - One video per channel per list (daily and weekly). Spare quota is backfilled from other bands' best videos.
 - Freshness tiers inside each band: prefer videos published within 30 days, then 90, then 180, then any age; quality score decides inside a tier.
 - Cooldowns: daily picks do not return for 30 days (60 days in the 10-50k band); weekly picks exclude the last 14 days of daily/weekly lists.
 - List order is band-grouped (hidden first, then larger bands), quality-sorted inside a band.
 - isPolitics is a keyword/channel heuristic (rules in data/politics.json: Georgian word stems matched at word start on title+channel, phrases, channel list). Politics videos are never picked into the daily ten or weekly twenty; they stay in the archive, where the PWA can hide them client-side (localStorage key sg.nopolitics).
+- isGambling is the same heuristic with its own rules in data/gambling.json (gambling/casino/slots/betting stems, brand phrases such as 1xbet, channel list). Gambling videos are never picked into the daily ten or weekly twenty; they stay in the archive catalog.
 
 ## Pages (hash routes)
 

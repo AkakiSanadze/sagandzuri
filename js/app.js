@@ -287,7 +287,7 @@
       list.appendChild(h('li', { className: 'catalog-row' }, [
         h('span', { className: 'score-badge', text: String(v.score), title: COPY.score + ' ' + v.score, 'aria-label': COPY.score + ' ' + v.score }),
         h('span', { className: 'catalog-main' }, [
-          h('a', { className: 'catalog-title', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title }),
+          h('a', { className: 'catalog-title', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) }),
           h('span', { className: 'catalog-meta', text: channelTitle(v) + ' · ' + categoryLabel(v.category) })
         ])
       ]));
@@ -311,7 +311,7 @@
         var ol = h('ol', { className: 'day-list' });
         (d.videoIds || []).map(function (id) { return state.index.get(id); }).filter(Boolean).forEach(function (v) {
           ol.appendChild(h('li', {}, [
-            h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title }),
+            h('a', { href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) }),
             h('span', { className: 'muted', text: ' — ' + channelTitle(v) + ' · ' + v.score })
           ]));
         });

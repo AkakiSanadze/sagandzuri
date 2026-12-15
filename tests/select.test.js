@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { isGem, pickDaily, pickWeekly, tbilisiDay, tbilisiMonday, addDays } = require('../lib/select');
+const { isGem, pickDaily, pickWeekly, tbilisiDay, tbilisiMonday, addDays, bandOf } = require('../lib/select');
 
 const NOW = '2026-12-15T08:00:00.000Z';
 function vid(over) {
@@ -122,4 +122,78 @@ test('select: pickWeekly — ოცეული, ერთი ვიდეო �
   assert.equal(picked.length, 20);
   assert.equal(picked[0], 'w0');
   assert.equal(picked[19], 'w19');
+});
+
+test('select: bandOf — ნახვების დიაპაზონები', () => {
+  assert.equal(bandOf(0), 's');
+  assert.equal(bandOf(9999), 's');
+  assert.equal(bandOf(10000), 'm');
+  assert.equal(bandOf(49999), 'm');
+  assert.equal(bandOf(50000), 'l');
+  assert.equal(bandOf(199999), 'l');
+  assert.equal(bandOf(200000), 'xl');
+});
+test('select: pickDaily — შემადგენლობა 5+3+2 დიაპაზონების მიხედვით, xl დღეს არ ხვდება', () => {
+  const videos = [];
+  let n = 0;
+  const mk = (views, score) => { n++; return vid({ id: 'v' + n, channelId: 'c' + n, views, score }); };
+  for (let i = 0; i < 7; i++) videos.push(mk(1000 + i, 90 - i));
+  for (let i = 0; i < 5; i++) videos.push(mk(20000 + i, 80 - i));
+  for (let i = 0; i < 4; i++) videos.push(mk(80000 + i, 70 - i));
+  for (let i = 0; i < 2; i++) videos.push(mk(300000 + i, 85 - i));
+  const picked = pickDaily({ videos, subs: new Map(), days: [], date: '2026-12-15', nowIso: NOW });
+  assert.equal(picked.length, 10);
+  const cnt = { s: 0, m: 0, l: 0, xl: 0 };
+  picked.forEach((id) => { cnt[bandOf(videos.find((x) => x.id === id).views)]++; });
+  assert.deepEqual(cnt, { s: 5, m: 3, l: 2, xl: 0 });
+  assert.deepEqual(picked.slice(0, 5), ['v1', 'v2', 'v3', 'v4', 'v5']);
+  assert.deepEqual(picked.slice(5, 8), ['v8', 'v9', 'v10']);
+  assert.deepEqual(picked.slice(8, 10), ['v13', 'v14']);
+});
+test('select: pickDaily — ერთი არხი მხოლოდ ერთხელ, დიაპაზონების მიუხედავად', () => {
+  const videos = [
+    vid({ id: 'a', channelId: 'c1', views: 5000, score: 95 }),
+    vid({ id: 'b', channelId: 'c1', views: 20000, score: 90 }),
+    vid({ id: 'c', channelId: 'c2', views: 20000, score: 88 })
+  ];
+  const picked = pickDaily({ videos, subs: new Map(), days: [], date: '2026-12-15', nowIso: NOW });
+  assert.equal(picked.includes('b'), false);
+  assert.ok(picked.includes('a'));
+  assert.ok(picked.includes('c'));
+});
+test('select: pickDaily — l დიაპაზონს 30-დღიანი შესვენება აქვს, s-ს 60-დღიანი', () => {
+  const videos = [
+    vid({ id: 'ls', channelId: 'c1', views: 80000, score: 90 }),
+    vid({ id: 'ss', channelId: 'c2', views: 5000, score: 90 })
+  ];
+  const days = [{ date: '2026-11-05', videoIds: ['ls', 'ss'] }];
+  const picked = pickDaily({ videos, subs: new Map(), days, date: '2026-12-15', nowIso: NOW });
+  assert.ok(picked.includes('ls'));
+  assert.equal(picked.includes('ss'), false);
+});
+test('select: pickDaily — ზღვრის დაწევა დიაპაზონშივე მუშაობს (m: 3, მხოლოდ 2 აქვს 20 მოწონება)', () => {
+  const videos = [
+    vid({ id: 's1', channelId: 'cs1', views: 500, score: 90 }),
+    vid({ id: 'm1', channelId: 'c1', views: 20000, likes: 30, score: 80 }),
+    vid({ id: 'm2', channelId: 'c2', views: 21000, likes: 25, score: 75 }),
+    vid({ id: 'm3', channelId: 'c3', views: 22000, likes: 8, score: 70 }),
+    vid({ id: 'l1', channelId: 'c4', views: 80000, likes: 40, score: 60 })
+  ];
+  const picked = pickDaily({ videos, subs: new Map(), days: [], date: '2026-12-15', nowIso: NOW });
+  assert.ok(picked.includes('m1') && picked.includes('m2') && picked.includes('m3'));
+  assert.ok(picked.includes('l1'));
+});
+test('select: pickWeekly — შემადგენლობა 8+6+4+2, xl კვირაში ხვდება', () => {
+  const videos = [];
+  let n = 0;
+  const mk = (views, score) => { n++; return vid({ id: 'v' + n, channelId: 'c' + n, views, score }); };
+  for (let i = 0; i < 10; i++) videos.push(mk(1000 + i, 90 - i));
+  for (let i = 0; i < 8; i++) videos.push(mk(20000 + i, 80 - i));
+  for (let i = 0; i < 6; i++) videos.push(mk(80000 + i, 70 - i));
+  for (let i = 0; i < 3; i++) videos.push(mk(300000 + i, 60 - i));
+  const picked = pickWeekly({ videos, subs: new Map(), days: [], weeks: [], monday: '2026-12-14', nowIso: NOW });
+  assert.equal(picked.length, 20);
+  const cnt = { s: 0, m: 0, l: 0, xl: 0 };
+  picked.forEach((id) => { cnt[bandOf(videos.find((x) => x.id === id).views)]++; });
+  assert.deepEqual(cnt, { s: 8, m: 6, l: 4, xl: 2 });
 });

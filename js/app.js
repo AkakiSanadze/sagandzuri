@@ -26,14 +26,27 @@
     rest: 'დღის კიდევ ცხრა ვიდეო',
     restWeek: 'კვირის კიდევ ცხრამეტი ვიდეო',
     loading: 'იტვირთება…',
+    bandAll: 'ყველა დიაპაზონი',
+    bandPrefix: 'დიაპაზონი: ',
+    bandFilterLabel: 'ნახვების დიაპაზონი',
   };
+
+  var BANDS = { s: '10 ათასამდე', m: '10–50 ათასი', l: '50–200 ათასი', xl: '200 ათასზე მეტი' };
+  function bandOf(views) {
+    var n = Number(views) || 0;
+    if (n < 10000) return 's';
+    if (n < 50000) return 'm';
+    if (n < 200000) return 'l';
+    return 'xl';
+  }
+  function bandLabel(views) { return BANDS[bandOf(views)]; }
 
   var state = {
     snapshot: null,
     index: new Map(),
     channels: new Map(),
     cats: new Map(),
-    archive: { cat: 'all', q: '' }
+    archive: { cat: 'all', band: 'all', q: '' }
   };
 
   function h(tag, props, kids) {
@@ -91,6 +104,7 @@
       h('p', { text: 'ხარისხის ქულა: ' + v.score + ' / 100' }),
       h('p', { text: 'მოწონების პროპორცია: ' + Math.round((v.ratioScore || 0) * 100) + '% (წონა 80%)' }),
       h('p', { text: 'სანდოობა: ' + Math.round((v.confidenceScore || 0) * 100) + '% (წონა 20%)' }),
+      h('p', { text: COPY.bandPrefix + bandLabel(v.views) }),
       h('p', { className: 'muted', text: fmtNum(v.likes) + ' მოწონება · ' + fmtNum(v.views) + ' ნახვა' })
     ]);
     var whyBtn = h('button', {
@@ -138,7 +152,7 @@
     var dlg = document.getElementById('player-dialog');
     if (!dlg) { window.open(watchUrl(v), '_blank', 'noopener'); return; }
     document.getElementById('player-title').textContent = v.title;
-    document.getElementById('player-meta').textContent = channelTitle(v) + ' \u00b7 ' + COPY.score + ' ' + v.score;
+    document.getElementById('player-meta').textContent = channelTitle(v) + ' \u00b7 ' + COPY.score + ' ' + v.score + ' \u00b7 ' + bandLabel(v.views);
     var out = document.getElementById('player-out');
     out.href = watchUrl(v);
     out.textContent = COPY.watchOut;
@@ -201,6 +215,7 @@
         ]),
         h('div', { className: 'hero-meta' }, [
           h('span', { className: 'score-badge', text: COPY.score + ' ' + v.score }),
+          h('span', { className: 'band-tag', text: bandLabel(v.views) }),
           pair.btn,
           h('a', { className: 'btn-primary', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: COPY.watch, onclick: playOnClick(v) })
         ]),
@@ -225,6 +240,7 @@
         h('p', { className: 'card-channel', text: channelTitle(v) }),
         h('div', { className: 'mini-row' }, [
           h('span', { className: 'score-badge', text: COPY.score + ' ' + v.score }),
+          h('span', { className: 'band-tag', text: bandLabel(v.views) }),
           pair.btn
         ]),
         pair.why,
@@ -274,6 +290,7 @@
     return (state.snapshot.videos || [])
       .filter(function (v) { return v.isGem; })
       .filter(function (v) { return cat === 'all' || v.category === cat; })
+      .filter(function (v) { return state.archive.band === 'all' || bandOf(v.views) === state.archive.band; })
       .filter(function (v) { return !q || (v.title + ' ' + channelTitle(v)).toLowerCase().indexOf(q) !== -1; })
       .sort(function (a, b) { return (b.score - a.score) || (b.likes - a.likes); });
   }
@@ -288,7 +305,7 @@
         h('span', { className: 'score-badge', text: String(v.score), title: COPY.score + ' ' + v.score, 'aria-label': COPY.score + ' ' + v.score }),
         h('span', { className: 'catalog-main' }, [
           h('a', { className: 'catalog-title', href: watchUrl(v), target: '_blank', rel: 'noopener noreferrer', text: v.title, onclick: playOnClick(v) }),
-          h('span', { className: 'catalog-meta', text: channelTitle(v) + ' · ' + categoryLabel(v.category) })
+          h('span', { className: 'catalog-meta', text: channelTitle(v) + ' · ' + categoryLabel(v.category) + ' · ' + bandLabel(v.views) })
         ])
       ]));
     });
@@ -337,12 +354,27 @@
         }
       }));
     });
+    var bandChips = h('div', { className: 'chips', role: 'group', 'aria-label': COPY.bandFilterLabel });
+    var bandDefs = [['all', COPY.bandAll], ['s', BANDS.s], ['m', BANDS.m], ['l', BANDS.l], ['xl', BANDS.xl]];
+    bandDefs.forEach(function (pair) {
+      bandChips.appendChild(h('button', {
+        type: 'button', className: 'chip-btn', 'aria-pressed': String(state.archive.band === pair[0]), text: pair[1],
+        onclick: function () {
+          state.archive.band = pair[0];
+          Array.prototype.forEach.call(bandChips.querySelectorAll('.chip-btn'), function (b) {
+            b.setAttribute('aria-pressed', String(b === this));
+          }, this);
+          renderCatalogList(listBox);
+        }
+      }));
+    });
     var search = h('input', {
       type: 'search', className: 'search-input', placeholder: COPY.searchPlaceholder,
       'aria-label': COPY.searchPlaceholder, value: state.archive.q,
       oninput: function () { state.archive.q = this.value; renderCatalogList(listBox); }
     });
     root.appendChild(chips);
+    root.appendChild(bandChips);
     root.appendChild(search);
     root.appendChild(listBox);
     renderCatalogList(listBox);
@@ -370,13 +402,22 @@
       li('გამოქვეყნებულია მინიმუმ 3 დღის წინ'),
       li('ეს არ არის Shorts')
     ]));
+    root.appendChild(h('h2', { className: 'section-title', text: 'ვინ ხვდება ათეულსა და ოცეულში' }));
+    root.appendChild(h('ul', { className: 'how-list' }, [
+      li('ვიდეოს მინიმუმ 20 მოწონება და მინიმუმ 300 ნახვა აქვს (თუ ათეული ვერ ივსება, ზღვარი ეტაპობრივად 5-მდე ეცემა).'),
+      li('გამოქვეყნებულია მინიმუმ 3 დღის წინ'),
+      li('ეს არ არის Shorts')
+    ]));
     root.appendChild(h('h2', { className: 'section-title', text: 'როგორ ნაწილდება' }));
-    root.appendChild(p('ყოველ დღეს ირჩევა ათი საუკეთესო ვიდეო — ერთი არხიდან მაქსიმუმ ერთი. ნაჩვენები ვიდეო 60 დღის განმავლობაში აღარ ბრუნდება ათეულში. ორშაბათს ირჩევა კვირის ოცი რჩეული. კვირის ოცეულში ვიდეო 14 დღის განმავლობაში აღარ მეორდება.', 'how-block'));
+    root.appendChild(p('ყოველ დღეს ირჩევა ათი საუკეთესო ვიდეო — ერთი არხიდან მაქსიმუმ ერთი. ვიდეოები ერთმანეთს მხოლოდ თავისი ნახვების დიაპაზონში ეჯიბრებიან: 5 ადგილი — 10 ათასამდე ვიდეოებს, 3 — 10–50 ათასს, 2 — 50–200 ათასს. ნაჩვენები ვიდეო 60 დღის განმავლობაში აღარ ბრუნდება ათეულში (50 ათასზე მეტიანებისთვის — 30 დღე).', 'how-block'));
+    root.appendChild(p('ორშაბათს ირჩევა კვირის ოცი რჩეული: 8 — 10 ათასამდე, 6 — 10–50 ათასი, 4 — 50–200 ათასი და 2 — 200 ათასზე მეტი ნახვის ვიდეო. კვირის ოცეულში ვიდეო 14 დღის განმავლობაში აღარ მეორდება.', 'how-block'));
     root.appendChild(p('არქივი ინახავს ყველა დღის ათეულსა და კვირის ოცეულს.', 'how-block'));
+    root.appendChild(h('h2', { className: 'section-title', text: 'რატომ დიაპაზონებად?' }));
+    root.appendChild(p('მასობრივ ვიდეოს ნაკლებად აჭერენ ლაიქს, ამიტომ ერთ საერთო სიაში პატარა ვიდეო ყოველთვის იმარჯვებდა. დიაპაზონებად შედარება ორივეს აძლევს თანაბარ შანსს: დამალულ საგანძურსაც და დიდი არხის საუკეთესო ვიდეოსაც.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'სად ვუყუროთ' }));
     root.appendChild(p('ვიდეო იხსნება აქ, ჩაშენებული YouTube-ის პლეერით — ის იტვირთება მხოლოდ თქვენი დაჭერის შემდეგ.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'რატომ არა ნახვები?' }));
-    root.appendChild(p('მილიონი ნახვა არ ნიშნავს, რომ ვიდეო კარგია — ის მხოლოდ იმას ნიშნავს, რომ ბევრმა ნახა. ჩვენ ვეძებთ მათ, ვინც ცოტამ იცის, მაგრამ ძალიან შეაფასა.', 'how-block'));
+    root.appendChild(p('ნახვების რაოდენობა არ ნიშნავს ხარისხს — ის მხოლოდ იმას ნიშნავს, რომ ბევრმა ნახა. ჩვენ ვაფასებთ იმას, რამდენად დააფასეს ვიდეო მაყურებლებმა, და თითოეულ დიაპაზონში საუკეთესოს ვარჩევთ.', 'how-block'));
     root.appendChild(p('განახლდა: ' + fmtDate(state.snapshot.generatedAt ? tbilisiDay(state.snapshot.generatedAt) : todayStr()), 'muted'));
     root.appendChild(p('კატალოგი დღეში ერთხელ ახლდება. მონაცემები — საჯარო YouTube-ის არხების RSS-დან.', 'muted'));
   }

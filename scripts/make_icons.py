@@ -12,8 +12,8 @@ BG = (28, 18, 12)
 GOLD = (226, 161, 60)
 CREAM = (245, 236, 220)
 MUTED = (185, 167, 138)
-SERIF = '/usr/share/fonts/truetype/noto/NotoSerifGeorgian-Bold.ttf'
-SANS = '/usr/share/fonts/truetype/noto/NotoSansGeorgian-Regular.ttf'
+SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
+SANS = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
 
 def main():

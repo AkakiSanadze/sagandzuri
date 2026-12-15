@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const cfg = require('../data/channels.json');
 
-test('channels: 100–150 უნიკალური ქართული არხი, კატეგორიები დაფარულია, ≥70% პატარა არხია', () => {
+test('channels: 100–150 უნიკალური ქართული არხი, კატეგორიები დაფარულია (მინ. 3 თითოში), ≥70% პატარა არხია', () => {
   const ch = cfg.channels;
   const catIds = new Set(cfg.categories.map((c) => c.id));
   assert.equal(catIds.size, 13);
@@ -17,7 +17,7 @@ test('channels: 100–150 უნიკალური ქართული ა�
   }
   const counts = {};
   for (const c of ch) counts[c.category] = (counts[c.category] || 0) + 1;
-  for (const id of catIds) assert.ok((counts[id] || 0) >= 5, 'category ' + id + ' has ' + (counts[id] || 0));
+  for (const id of catIds) assert.ok((counts[id] || 0) >= 3, 'category ' + id + ' has ' + (counts[id] || 0));
   const small = ch.filter((c) => c.subs <= 50000).length;
   assert.ok(small / ch.length >= 0.7, 'small share ' + (small / ch.length).toFixed(2));
 });

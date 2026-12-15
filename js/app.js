@@ -79,7 +79,6 @@
 
   function whyPair(v) {
     var whyId = 'why-' + v.id;
-    var whyId = 'why-' + v.id;
     var why = h('div', { className: 'card-why', id: whyId, hidden: true }, [
       h('p', { text: 'ხარისხის ქულა: ' + v.score + ' / 100' }),
       h('p', { text: 'მოწონების პროპორცია: ' + Math.round((v.ratioScore || 0) * 100) + '% (წონა 80%)' }),
@@ -341,7 +340,10 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   }
 
-  window.addEventListener('hashchange', showRoute);
+  window.addEventListener('hashchange', function () {
+    if (location.hash && location.hash.indexOf('#/') !== 0) return;
+    showRoute();
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
 })();

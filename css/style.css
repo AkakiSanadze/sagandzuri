@@ -42,9 +42,10 @@ main{max-width:1140px;margin:0 auto;padding:20px 20px 24px}
 .card-hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#0d0906;box-shadow:0 40px 80px -44px rgba(0,0,0,.95);color:var(--hero-text)}
 .hero-media{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(360px,58vw,520px);background:linear-gradient(160deg,#2a1b11 0%,#120c08 70%)}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:saturate(.92)}
-.hero-body{position:relative;z-index:1;padding:clamp(18px,3.4vw,38px);background:linear-gradient(180deg, rgba(12,8,5,.30) 0%, rgba(12,8,5,.66) 30%, rgba(10,7,4,.96) 100%)}
-.hero-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--hero-gold);margin-bottom:8px}
-.hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,4.2vw,44px);line-height:1.1;letter-spacing:-.01em;max-width:24ch}
+.hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(12,8,5,.50) 0%, rgba(12,8,5,.64) 45%, rgba(10,7,4,.97) 100%)}
+.hero-body{position:relative;z-index:1;padding:clamp(18px,3.4vw,38px)}
+.hero-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--hero-gold);margin-bottom:8px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+.hero-title{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,4.2vw,44px);line-height:1.1;letter-spacing:-.01em;max-width:24ch;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 .hero-title a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px}
 .card-hero .score-badge{border:1px solid var(--hero-gold);color:var(--hero-gold);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px}

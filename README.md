@@ -32,6 +32,11 @@ node --test tests/channels.test.js
 
 სტატიკური საიტი Vercel-ზე. `.github/workflows/refresh.yml` ყოველ დღეს 06:00-ზე (თბილისი, 02:00 UTC) ანახლებს snapshot-ს და commit-ს აკეთებს — Vercel თვითონ აქვეყნებს ცვლილებას.
 
+## მოვლა
+
+- არხების ძიება: `node scripts/discover-channels.js` ანახლებს კანდიდატების ფაილს (`data/channel-candidates.json`), არსებულ სიასთან შერწყმით.
+- აიკონები: `python3 scripts/make_icons.py` — მასტერ-სურათიდან (`favicon/icon-master.webp`) აწყობს აიკონების ნაკრებს და `img/og.png`-ს.
+
 ## ლიცენზია
 
 MIT

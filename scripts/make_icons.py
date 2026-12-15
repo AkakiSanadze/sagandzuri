@@ -17,7 +17,7 @@ SANS = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
 
 def main():
-    labels = json.load(open(os.path.join(ROOT, 'data', 'labels.json'), encoding='utf-8'))
+    labels = json.load(open(os.path.join(ROOT, 'scripts', 'labels.json'), encoding='utf-8'))
     master = Image.open(os.path.join(FAV, 'icon-master.webp')).convert('RGB')
     for size in (512, 192, 180, 32, 16):
         im = master.resize((size, size), Image.LANCZOS)

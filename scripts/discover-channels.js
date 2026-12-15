@@ -7,6 +7,10 @@ const { parseFeed } = require('../lib/feed');
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'data/channel-candidates.json');
+const MAX_NEW = 450;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 const QUERIES = [
   ['education', 'ქართული განათლება'], ['education', 'ქართული ლექცია'], ['education', 'მათემატიკა ქართულად'],
   ['science', 'მეცნიერება ქართულად'], ['science', 'ქართული დოკუმენტური მეცნიერება'],
@@ -22,7 +26,6 @@ const QUERIES = [
   ['podcast', 'ქართული პოდკასტი'], ['podcast', 'ქართული ინტერვიუ'],
   ['sport', 'ქართული სპორტი'], ['sport', 'ქართული ჭიდაობა'], ['sport', 'ქართული ფეხბურთი']
 ];
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function parseSubs(text) {
   const m = String(text || '').match(/([\d][\d.,\s]*)\s*(ათასი|მილიონი|მლნ)?\s*გამომწერ/);
@@ -36,7 +39,7 @@ function parseSubs(text) {
   return Math.round(n);
 }
 
-async function fetchText(url) {
+function fetchText(url) {
   try {
     const out = execFileSync('curl', ['-sS', '-L', '--max-time', '25', '-A', UA,
       '-H', 'Accept-Language: ka,en;q=0.7', '-b', 'CONSENT=YES+cb; SOCS=CAI', url],
@@ -49,25 +52,39 @@ async function fetchText(url) {
 }
 
 async function main() {
+  const prev = fs.existsSync(OUT)
+    ? JSON.parse(fs.readFileSync(OUT, 'utf8'))
+    : { generatedAt: null, candidates: [] };
+  const known = new Map((prev.candidates || []).map((c) => [c.id, c]));
   const found = new Map();
+
   for (const [cat, q] of QUERIES) {
     const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '&sp=EgIQAg%3D%3D';
-    let added = 0;
     try {
       const html = await fetchText(url);
+      let added = 0;
       for (const m of html.matchAll(/"channelId":"(UC[A-Za-z0-9_-]{22})"/g)) {
-        if (!found.has(m[1])) { found.set(m[1], new Set()); added++; }
-        found.get(m[1]).add(cat);
+        const id = m[1];
+        const c = known.get(id);
+        if (c) {
+          if (!c.queries.includes(cat)) c.queries.push(cat);
+          continue;
+        }
+        if (!found.has(id)) { found.set(id, new Set()); added++; }
+        found.get(id).add(cat);
       }
+      console.log('query OK +' + added, 'new total', found.size);
     } catch (e) {
-      console.log('query FAIL', e.message, 'total', found.size);
+      console.log('query FAIL', e.message, 'new total', found.size);
     }
-    console.log('query OK +' + added, 'total', found.size);
-    await sleep(400);
+    await sleep(350);
   }
-  const ids = [...found.keys()].slice(0, 450);
-  const out = [];
-  for (const id of ids) {
+
+  let attempts = 0;
+  let checked = 0;
+  for (const [id, cats] of found) {
+    if (attempts >= MAX_NEW) break;
+    attempts++;
     try {
       const html = await fetchText('https://www.youtube.com/channel/' + id);
       const title = ((html.match(/<title>([^<]*) - YouTube<\/title>/) || [])[1] || '').trim();
@@ -76,20 +93,22 @@ async function main() {
       const feed = parseFeed(await fetchText('https://www.youtube.com/feeds/videos.xml?channel_id=' + id));
       const recent = feed.entries.slice(0, 5);
       const ratio = recent.length ? recent.reduce((s, e) => s + georgianRatio(e.title), 0) / recent.length : 0;
-      out.push({
+      prev.candidates.push({
         id, title, subs, georgianRatio: Math.round(ratio * 100) / 100,
-        queries: [...found.get(id)], sampleTitles: recent.map((e) => e.title)
+        queries: [...cats], sampleTitles: recent.map((e) => e.title)
       });
-      console.log('checked', out.length, '|', title, '| subs', subs, '| ka', ratio.toFixed(2));
-      await sleep(250);
+      known.set(id, prev.candidates[prev.candidates.length - 1]);
+      checked++;
+      console.log('checked', checked, '|', title, '| subs', subs, '| ka', ratio.toFixed(2));
     } catch (e) {
       console.log('skip', id, e.message);
     }
+    await sleep(220);
   }
-  out.sort((a, b) => (b.georgianRatio - a.georgianRatio) || ((a.subs || 1e9) - (b.subs || 1e9)));
-  fs.writeFileSync(path.join(ROOT, 'data/channel-candidates.json'),
-    JSON.stringify({ generatedAt: new Date().toISOString(), candidates: out }, null, 1) + '\n');
-  console.log('WROTE', out.length, 'candidates');
+
+  prev.generatedAt = new Date().toISOString();
+  fs.writeFileSync(OUT, JSON.stringify(prev, null, 1) + '\n');
+  console.log('WROTE total', prev.candidates.length, '(new ' + checked + ')');
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

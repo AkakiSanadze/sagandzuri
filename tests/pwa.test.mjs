@@ -51,3 +51,13 @@ test('.search-input declares an explicit >=16px font-size', () => {
   });
   assert.ok(ok, 'no >=16px font-size rule for .search-input');
 });
+
+test('theme colors: manifest matches index theme-color metas', () => {
+  const idx = read('index.html');
+  const manifest = JSON.parse(read('manifest.json'));
+  const light = (idx.match(/<meta name="theme-color" content="(#[0-9a-fA-F]{6})" media="\(prefers-color-scheme: light\)">/) || [])[1];
+  const dark = (idx.match(/<meta name="theme-color" content="(#[0-9a-fA-F]{6})" media="\(prefers-color-scheme: dark\)">/) || [])[1];
+  assert.ok(light && dark, 'theme-color metas missing in index.html');
+  assert.equal(manifest.theme_color, light);
+  assert.equal(manifest.background_color, dark);
+});

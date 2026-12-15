@@ -65,6 +65,10 @@
     return new Date(Date.now() + 4 * 3600000).toISOString().slice(0, 10);
   }
 
+  function tbilisiDay(iso) {
+    return new Date(Date.parse(iso) + 4 * 3600000).toISOString().slice(0, 10);
+  }
+
   function watchUrl(v) {
     return 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
   }
@@ -235,7 +239,7 @@
     var defs = [['all', COPY.all]].concat(Array.from(state.cats.entries()));
     defs.forEach(function (pair) {
       chips.appendChild(h('button', {
-        type: 'button', className: 'chip chip-btn', 'aria-pressed': String(state.archive.cat === pair[0]), text: pair[1],
+        type: 'button', className: 'chip-btn', 'aria-pressed': String(state.archive.cat === pair[0]), text: pair[1],
         onclick: function () {
           state.archive.cat = pair[0];
           Array.prototype.forEach.call(chips.querySelectorAll('.chip-btn'), function (b) {
@@ -282,8 +286,7 @@
     root.appendChild(p('ყოველ დღეს ირჩევა ხუთი საუკეთესო ვიდეო — ერთი არხიდან მაქსიმუმ ერთი. ნაჩვენები ვიდეო 60 დღის განმავლობაში აღარ ბრუნდება ხუთეულში. ორშაბათს ირჩევა კვირის ათი რჩეული. კვირის რჩეულში ვიდეო 14 დღის განმავლობაში აღარ მეორდება.', 'how-block'));
     root.appendChild(h('h2', { className: 'section-title', text: 'რატომ არა ნახვები?' }));
     root.appendChild(p('მილიონი ნახვა არ ნიშნავს, რომ ვიდეო კარგია — ის მხოლოდ იმას ნიშნავს, რომ ბევრმა ნახა. ჩვენ ვეძებთ მათ, ვინც ცოტამ იცის, მაგრამ ძალიან შეაფასა.', 'how-block'));
-    var days = state.snapshot.days || [];
-    root.appendChild(p('განახლდა: ' + fmtDate(days.length ? days[days.length - 1].date : todayStr()), 'muted'));
+    root.appendChild(p('განახლდა: ' + fmtDate(state.snapshot.generatedAt ? tbilisiDay(state.snapshot.generatedAt) : todayStr()), 'muted'));
     root.appendChild(p('კატალოგი დღეში ერთხელ ახლდება. მონაცემები — საჯარო YouTube-ის არხების RSS-დან.', 'muted'));
   }
 
@@ -319,7 +322,8 @@
     if (!t) return;
     t.textContent = msg;
     t.classList.add('show');
-    window.setTimeout(function () { t.classList.remove('show'); }, 6000);
+    window.clearTimeout(showToast.timer);
+    showToast.timer = window.setTimeout(function () { t.classList.remove('show'); }, 6000);
   }
 
   async function load() {

@@ -5,7 +5,7 @@
 Canonical: https://sagandzuri.vercel.app/
 Repository: https://github.com/AkakiSanadze/sagandzuri
 Language: Georgian (ka)
-Updated: daily at 06:00 Asia/Tbilisi (02:00 UTC) via GitHub Actions; outputs are committed to the repo and served statically from Vercel.
+Updated: daily around 06:00-06:45 Asia/Tbilisi (02:13 and backup 02:43 UTC) via GitHub Actions; outputs are committed to the repo and served statically from Vercel.
 
 ## Machine-readable endpoints
 

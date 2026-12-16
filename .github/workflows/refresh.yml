@@ -1,7 +1,8 @@
 name: refresh-catalog
 on:
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '13 2 * * *'
+    - cron: '43 2 * * *'
   workflow_dispatch:
 permissions:
   contents: write

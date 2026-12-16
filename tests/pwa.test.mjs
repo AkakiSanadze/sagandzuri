@@ -75,7 +75,7 @@ test('player: CSP allows the youtube-nocookie frame and dialog markup exists', (
 
 test('how page: method copy matches current numbers', () => {
   const app = read('js/app.js');
-  for (const s of ['2 000 ნახვა', '50 მოწონება', '5 ადგილი — 10 ათასამდე', '8 ადგილი ეთმობა 10 ათასამდე', '60 დღის', '30 დღის', '(მოწონება + 10)', '(ნახვა + 500)']) {
+  for (const s of ['2 000 ნახვა', '50 მოწონება', '5 ადგილი — 10 ათასამდე', '8 ადგილი ეთმობა 10 ათასამდე', 'მეორედ არ მეორდება', 'ყველაზე დიდი ხნის წინ', 'მიმდინარე კვირის ოცეულს არ იმეორებს', 'მინიმუმ 3 დღიანი შესვენებით', '30 დღის', '(მოწონება + 10)', '(ნახვა + 500)']) {
     assert.ok(app.includes(s), 'missing method copy: ' + s);
   }
 });

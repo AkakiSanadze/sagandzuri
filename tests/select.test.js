@@ -60,11 +60,11 @@ test('select: pickDaily — ათეული, ერთი ვიდეო ა
   assert.deepEqual(picked, ['v2', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12']);
   assert.equal(picked.length, 10);
 });
-test('select: pickDaily — 60 დღეზე ძველი ჩვენება ხელს არ უშლის', () => {
+test('select: pickDaily — ერთხელ ნაჩვენები ვიდეო ახალ ვიდეოს დაბალ ქულასაც კი ჩამორჩება', () => {
   const days = [{ date: '2026-10-01', videoIds: ['v1'] }];
   const videos = [vid({ id: 'v1', channelId: 'c1', score: 90 }), vid({ id: 'v2', channelId: 'c2', score: 80 })];
   const picked = pickDaily({ videos, subs: new Map(), days, date: '2026-12-15', nowIso: NOW });
-  assert.deepEqual(picked, ['v1', 'v2']);
+  assert.deepEqual(picked, ['v2', 'v1']);
 });
 test('select: pickDaily — თანმიმდევრობა შედეგს არ ცვლის', () => {
   const videos = [
@@ -96,7 +96,7 @@ test('select: კვირის ორშაბათი', () => {
   assert.equal(tbilisiMonday('2026-12-15'), '2026-12-14');
   assert.equal(tbilisiMonday('2026-12-20'), '2026-12-14');
 });
-test('select: pickWeekly — გამორიცხავს ბოლო 14 დღის ათეულს, იცავს არხის ლიმიტს', () => {
+test('select: pickWeekly — გამორიცხავს ბოლო კვირის ათეულს, ახალი ვიდეო ნანახზე წინაა, იცავს არხის ლიმიტს', () => {
   const days = [{ date: '2026-12-10', videoIds: ['v1'] }, { date: '2026-11-20', videoIds: ['v2'] }];
   const videos = [
     vid({ id: 'v1', channelId: 'c1', score: 90 }),
@@ -105,7 +105,7 @@ test('select: pickWeekly — გამორიცხავს ბოლო 14 �
     vid({ id: 'v4', channelId: 'c3', score: 60 })
   ];
   const picked = pickWeekly({ videos, subs: new Map(), days, weeks: [], monday: '2026-12-14', nowIso: NOW });
-  assert.deepEqual(picked, ['v2', 'v3']);
+  assert.deepEqual(picked, ['v3', 'v2']);
 });
 
 test('select: pickWeekly — ოცეული, ერთი ვიდეო არხზე', () => {
@@ -155,17 +155,48 @@ test('select: pickDaily — ერთი არხი მხოლოდ ერ�
   assert.ok(picked.includes('a'));
   assert.ok(picked.includes('c'));
 });
-test('select: pickDaily — 30-დღიანი შესვენება: 40 დღის წინ ნაჩვენები ბრუნდება, 20 დღის — არა', () => {
+test('select: pickDaily — ნანახებიდან ყველაზე დიდი ხნის წინ ნაჩვენები ბრუნდება პირველი', () => {
   const videos = [
-    vid({ id: 'ls', channelId: 'c1', views: 80000, score: 90 }),
-    vid({ id: 'ss', channelId: 'c2', views: 5000, score: 90 }),
-    vid({ id: 'recent', channelId: 'c3', views: 5000, score: 91 })
+    vid({ id: 'new', channelId: 'c1', views: 5000, score: 60 }),
+    vid({ id: 'old', channelId: 'c2', views: 5000, score: 50 }),
+    vid({ id: 'recent', channelId: 'c3', views: 5000, score: 95 })
   ];
-  const days = [{ date: '2026-11-05', videoIds: ['ls', 'ss'] }, { date: '2026-11-25', videoIds: ['recent'] }];
+  const days = [{ date: '2026-10-01', videoIds: ['old'] }, { date: '2026-12-08', videoIds: ['recent'] }];
   const picked = pickDaily({ videos, subs: new Map(), days, date: '2026-12-15', nowIso: NOW });
-  assert.ok(picked.includes('ls'));
-  assert.ok(picked.includes('ss'));
-  assert.equal(picked.includes('recent'), false);
+  assert.deepEqual(picked, ['new', 'old', 'recent']);
+});
+test('select: pickDaily — არხი 3 დღის შესვენებას იცავს', () => {
+  const videos = [
+    vid({ id: 'x', channelId: 'c1', score: 99 }),
+    vid({ id: 'y', channelId: 'c2', score: 70 })
+  ];
+  const recent = [{ date: '2026-12-13', videoIds: ['x'] }];
+  assert.deepEqual(pickDaily({ videos, subs: new Map(), days: recent, date: '2026-12-15', nowIso: NOW }), ['y']);
+  const old = [{ date: '2026-12-11', videoIds: ['x'] }];
+  assert.deepEqual(pickDaily({ videos, subs: new Map(), days: old, date: '2026-12-15', nowIso: NOW }), ['y', 'x']);
+});
+test('select: pickDaily — მიმდინარე კვირის ოცეულის ვიდეო დღის ათეულში არ მოხვდება', () => {
+  const weeks = [{ weekStart: '2026-12-14', videoIds: ['w1'] }];
+  const videos = [vid({ id: 'w1', channelId: 'c1', score: 99 }), vid({ id: 'v2', channelId: 'c2', score: 70 })];
+  const picked = pickDaily({ videos, subs: new Map(), days: [], weeks, date: '2026-12-16', nowIso: NOW });
+  assert.deepEqual(picked, ['v2']);
+});
+test('select: pickWeekly — წინა კვირის ოცეულის არხი ერთი კვირა ისვენებს', () => {
+  const weeks = [{ weekStart: '2026-12-07', videoIds: ['w1'] }];
+  const videos = [
+    vid({ id: 'w1', channelId: 'c1', score: 90 }),
+    vid({ id: 'w2', channelId: 'c1', score: 85 }),
+    vid({ id: 'w3', channelId: 'c2', score: 60 })
+  ];
+  const picked = pickWeekly({ videos, subs: new Map(), days: [], weeks, monday: '2026-12-14', nowIso: NOW });
+  assert.deepEqual(picked, ['w3']);
+});
+test('select: pickWeekly — ბოლო 7 დღის ათეულს გამორიცხავს, უფრო ძველს ახალზე უკან აყენებს', () => {
+  const videos = [vid({ id: 'd1', channelId: 'c1', score: 90 }), vid({ id: 'v2', channelId: 'c2', score: 75 })];
+  const recent = [{ date: '2026-12-10', videoIds: ['d1'] }];
+  assert.deepEqual(pickWeekly({ videos, subs: new Map(), days: recent, weeks: [], monday: '2026-12-14', nowIso: NOW }), ['v2']);
+  const old = [{ date: '2026-12-01', videoIds: ['d1'] }];
+  assert.deepEqual(pickWeekly({ videos, subs: new Map(), days: old, weeks: [], monday: '2026-12-14', nowIso: NOW }), ['v2', 'd1']);
 });
 test('select: pickDaily — მკაცრი ზღვრები: 2000 ნახვა და 50 მოწონება', () => {
   const videos = [

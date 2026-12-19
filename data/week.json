@@ -1,6 +1,6 @@
 {
  "site": "https://sagandzuri.vercel.app",
- "generatedAt": "2026-12-18T08:44:27.239Z",
+ "generatedAt": "2026-12-19T07:11:07.954Z",
  "weekStart": "2026-12-14",
  "count": 20,
  "items": [
@@ -19,7 +19,7 @@
     9999
    ],
    "score": 46,
-   "views": 4189,
+   "views": 4193,
    "likes": 134,
    "published": "2026-11-21T10:19:55+00:00",
    "isPolitics": false,
@@ -41,9 +41,9 @@
     2000,
     9999
    ],
-   "score": 39,
-   "views": 2141,
-   "likes": 59,
+   "score": 40,
+   "views": 2149,
+   "likes": 60,
    "published": "2026-11-29T20:59:58+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -65,8 +65,8 @@
     9999
    ],
    "score": 39,
-   "views": 7231,
-   "likes": 166,
+   "views": 7242,
+   "likes": 167,
    "published": "2026-11-18T15:40:33+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -88,7 +88,7 @@
     9999
    ],
    "score": 32,
-   "views": 3721,
+   "views": 3725,
    "likes": 66,
    "published": "2026-11-25T19:04:05+00:00",
    "isPolitics": false,
@@ -111,8 +111,8 @@
     9999
    ],
    "score": 32,
-   "views": 5090,
-   "likes": 87,
+   "views": 5138,
+   "likes": 91,
    "published": "2026-12-12T12:00:00+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -180,7 +180,7 @@
     9999
    ],
    "score": 26,
-   "views": 8566,
+   "views": 8577,
    "likes": 91,
    "published": "2026-11-24T15:39:18+00:00",
    "isPolitics": false,
@@ -203,8 +203,8 @@
     49999
    ],
    "score": 55,
-   "views": 26575,
-   "likes": 946,
+   "views": 26826,
+   "likes": 947,
    "published": "2026-12-08T12:00:19+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -226,8 +226,8 @@
     49999
    ],
    "score": 55,
-   "views": 18922,
-   "likes": 663,
+   "views": 18990,
+   "likes": 664,
    "published": "2026-12-08T17:01:24+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -249,7 +249,7 @@
     49999
    ],
    "score": 28,
-   "views": 38761,
+   "views": 38995,
    "likes": 338,
    "published": "2026-12-02T20:01:33+00:00",
    "isPolitics": false,
@@ -295,8 +295,8 @@
     49999
    ],
    "score": 63,
-   "views": 15806,
-   "likes": 693,
+   "views": 15830,
+   "likes": 695,
    "published": "2026-10-21T17:00:40+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -318,8 +318,8 @@
     49999
    ],
    "score": 42,
-   "views": 29961,
-   "likes": 650,
+   "views": 30052,
+   "likes": 651,
    "published": "2026-11-10T16:59:42+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -341,8 +341,8 @@
     200000
    ],
    "score": 58,
-   "views": 162583,
-   "likes": 6155,
+   "views": 163033,
+   "likes": 6159,
    "published": "2026-11-29T09:28:40+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -387,7 +387,7 @@
     200000
    ],
    "score": 27,
-   "views": 189250,
+   "views": 189448,
    "likes": 1370,
    "published": "2026-11-08T18:00:11+00:00",
    "isPolitics": false,
@@ -433,7 +433,7 @@
     null
    ],
    "score": 42,
-   "views": 225748,
+   "views": 225774,
    "likes": 4911,
    "published": "2023-12-24T17:50:04+00:00",
    "isPolitics": false,
@@ -456,8 +456,8 @@
     null
    ],
    "score": 31,
-   "views": 351409,
-   "likes": 3891,
+   "views": 351978,
+   "likes": 3892,
    "published": "2024-06-18T12:14:37+00:00",
    "isPolitics": false,
    "isGambling": false,

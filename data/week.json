@@ -1,6 +1,6 @@
 {
  "site": "https://sagandzuri.vercel.app",
- "generatedAt": "2026-12-19T08:32:29.843Z",
+ "generatedAt": "2026-12-20T08:00:07.044Z",
  "weekStart": "2026-12-14",
  "count": 20,
  "items": [
@@ -19,7 +19,7 @@
     9999
    ],
    "score": 46,
-   "views": 4193,
+   "views": 4205,
    "likes": 134,
    "published": "2026-11-21T10:19:55+00:00",
    "isPolitics": false,
@@ -65,7 +65,7 @@
     9999
    ],
    "score": 39,
-   "views": 7242,
+   "views": 7247,
    "likes": 167,
    "published": "2026-11-18T15:40:33+00:00",
    "isPolitics": false,
@@ -87,8 +87,8 @@
     2000,
     9999
    ],
-   "score": 32,
-   "views": 3725,
+   "score": 31,
+   "views": 3732,
    "likes": 66,
    "published": "2026-11-25T19:04:05+00:00",
    "isPolitics": false,
@@ -110,9 +110,9 @@
     2000,
     9999
    ],
-   "score": 32,
-   "views": 5141,
-   "likes": 91,
+   "score": 33,
+   "views": 5187,
+   "likes": 92,
    "published": "2026-12-12T12:00:00+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -226,7 +226,7 @@
     49999
    ],
    "score": 55,
-   "views": 18990,
+   "views": 19026,
    "likes": 664,
    "published": "2026-12-08T17:01:24+00:00",
    "isPolitics": false,
@@ -295,8 +295,8 @@
     49999
    ],
    "score": 63,
-   "views": 15830,
-   "likes": 695,
+   "views": 15881,
+   "likes": 701,
    "published": "2026-10-21T17:00:40+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -318,7 +318,7 @@
     49999
    ],
    "score": 42,
-   "views": 30057,
+   "views": 30134,
    "likes": 651,
    "published": "2026-11-10T16:59:42+00:00",
    "isPolitics": false,
@@ -341,8 +341,8 @@
     200000
    ],
    "score": 58,
-   "views": 163045,
-   "likes": 6159,
+   "views": 163432,
+   "likes": 6167,
    "published": "2026-11-29T09:28:40+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -387,8 +387,8 @@
     200000
    ],
    "score": 27,
-   "views": 189448,
-   "likes": 1370,
+   "views": 189604,
+   "likes": 1371,
    "published": "2026-11-08T18:00:11+00:00",
    "isPolitics": false,
    "isGambling": false,

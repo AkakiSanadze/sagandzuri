@@ -1,6 +1,6 @@
 {
  "site": "https://sagandzuri.vercel.app",
- "generatedAt": "2026-12-21T07:15:17.358Z",
+ "generatedAt": "2026-12-21T08:46:19.321Z",
  "date": "2026-12-21",
  "count": 10,
  "items": [
@@ -19,7 +19,7 @@
     9999
    ],
    "score": 29,
-   "views": 3722,
+   "views": 3734,
    "likes": 56,
    "published": "2026-10-10T17:00:08+00:00",
    "isPolitics": false,
@@ -42,8 +42,8 @@
     9999
    ],
    "score": 98,
-   "views": 3079,
-   "likes": 294,
+   "views": 3083,
+   "likes": 295,
    "published": "2026-08-10T17:00:32+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -88,7 +88,7 @@
     9999
    ],
    "score": 72,
-   "views": 5694,
+   "views": 5701,
    "likes": 323,
    "published": "2026-06-28T17:15:25+00:00",
    "isPolitics": false,
@@ -134,8 +134,8 @@
     49999
    ],
    "score": 33,
-   "views": 11900,
-   "likes": 186,
+   "views": 11910,
+   "likes": 187,
    "published": "2026-11-01T08:00:02+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -157,7 +157,7 @@
     49999
    ],
    "score": 93,
-   "views": 11233,
+   "views": 11236,
    "likes": 848,
    "published": "2024-04-11T17:05:07+00:00",
    "isPolitics": false,
@@ -196,15 +196,15 @@
    "channel": "MasterChef Georgia",
    "category": "food",
    "categoryLabel": "კულინარია",
-   "band": "l",
-   "bandLabel": "50–200 ათასი",
+   "band": "xl",
+   "bandLabel": "200 ათასზე მეტი",
    "bandRange": [
-    50000,
-    200000
+    200001,
+    null
    ],
-   "score": 27,
-   "views": 193419,
-   "likes": 1273,
+   "score": 26,
+   "views": 201164,
+   "likes": 1286,
    "published": "2026-12-13T18:00:08+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -226,8 +226,8 @@
     200000
    ],
    "score": 26,
-   "views": 72501,
-   "likes": 467,
+   "views": 73134,
+   "likes": 468,
    "published": "2026-11-05T08:54:14+00:00",
    "isPolitics": false,
    "isGambling": false,

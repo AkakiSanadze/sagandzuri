@@ -1,6 +1,6 @@
 {
  "site": "https://sagandzuri.vercel.app",
- "generatedAt": "2026-12-23T07:13:08.214Z",
+ "generatedAt": "2026-12-23T08:42:11.337Z",
  "date": "2026-12-23",
  "count": 10,
  "items": [
@@ -18,9 +18,9 @@
     2000,
     9999
    ],
-   "score": 44,
-   "views": 5057,
-   "likes": 145,
+   "score": 43,
+   "views": 5615,
+   "likes": 155,
    "published": "2026-12-18T15:16:45+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -42,7 +42,7 @@
     9999
    ],
    "score": 30,
-   "views": 3139,
+   "views": 3161,
    "likes": 53,
    "published": "2026-12-14T16:00:19+00:00",
    "isPolitics": false,
@@ -65,7 +65,7 @@
     9999
    ],
    "score": 25,
-   "views": 6740,
+   "views": 6745,
    "likes": 70,
    "published": "2026-12-19T15:28:02+00:00",
    "isPolitics": false,
@@ -88,7 +88,7 @@
     9999
    ],
    "score": 57,
-   "views": 2635,
+   "views": 2637,
    "likes": 119,
    "published": "2026-09-26T08:11:34+00:00",
    "isPolitics": false,
@@ -104,14 +104,14 @@
    "channel": "შენი ამბავი • sheni ambavi",
    "category": "podcast",
    "categoryLabel": "პოდკასტი",
-   "band": "s",
-   "bandLabel": "10 ათასამდე",
+   "band": "m",
+   "bandLabel": "10–50 ათასი",
    "bandRange": [
-    2000,
-    9999
+    10000,
+    49999
    ],
    "score": 31,
-   "views": 9999,
+   "views": 10003,
    "likes": 147,
    "published": "2026-10-24T18:00:06+00:00",
    "isPolitics": false,
@@ -134,8 +134,8 @@
     49999
    ],
    "score": 52,
-   "views": 28938,
-   "likes": 940,
+   "views": 29012,
+   "likes": 942,
    "published": "2026-12-03T13:00:14+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -157,8 +157,8 @@
     49999
    ],
    "score": 67,
-   "views": 17410,
-   "likes": 828,
+   "views": 17417,
+   "likes": 829,
    "published": "2026-10-16T16:44:29+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -180,7 +180,7 @@
     49999
    ],
    "score": 40,
-   "views": 20468,
+   "views": 20477,
    "likes": 419,
    "published": "2026-10-15T15:00:25+00:00",
    "isPolitics": false,
@@ -203,7 +203,7 @@
     200000
    ],
    "score": 49,
-   "views": 64607,
+   "views": 64673,
    "likes": 1910,
    "published": "2026-11-30T21:31:20+00:00",
    "isPolitics": false,
@@ -226,7 +226,7 @@
     200000
    ],
    "score": 30,
-   "views": 156464,
+   "views": 156469,
    "likes": 1581,
    "published": "2020-08-24T19:55:12+00:00",
    "isPolitics": false,

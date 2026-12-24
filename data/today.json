@@ -1,6 +1,6 @@
 {
  "site": "https://sagandzuri.vercel.app",
- "generatedAt": "2026-12-24T07:13:47.420Z",
+ "generatedAt": "2026-12-24T08:44:44.738Z",
  "date": "2026-12-24",
  "count": 10,
  "items": [
@@ -18,8 +18,8 @@
     2000,
     9999
    ],
-   "score": 40,
-   "views": 2424,
+   "score": 38,
+   "views": 2661,
    "likes": 66,
    "published": "2026-12-07T13:00:38+00:00",
    "isPolitics": false,
@@ -35,15 +35,15 @@
    "channel": "მეტაისტორია",
    "category": "history",
    "categoryLabel": "ისტორია",
-   "band": "s",
-   "bandLabel": "10 ათასამდე",
+   "band": "m",
+   "bandLabel": "10–50 ათასი",
    "bandRange": [
-    2000,
-    9999
+    10000,
+    49999
    ],
    "score": 32,
-   "views": 9485,
-   "likes": 152,
+   "views": 10252,
+   "likes": 163,
    "published": "2026-12-19T09:00:20+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -133,9 +133,9 @@
     10000,
     49999
    ],
-   "score": 41,
-   "views": 28805,
-   "likes": 604,
+   "score": 40,
+   "views": 31759,
+   "likes": 646,
    "published": "2026-12-18T16:30:10+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -157,8 +157,8 @@
     49999
    ],
    "score": 41,
-   "views": 14219,
-   "likes": 319,
+   "views": 15482,
+   "likes": 342,
    "published": "2026-12-19T14:44:44+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -180,7 +180,7 @@
     49999
    ],
    "score": 26,
-   "views": 45402,
+   "views": 45529,
    "likes": 324,
    "published": "2026-11-25T20:06:25+00:00",
    "isPolitics": false,
@@ -203,8 +203,8 @@
     200000
    ],
    "score": 30,
-   "views": 102746,
-   "likes": 1024,
+   "views": 102749,
+   "likes": 1025,
    "published": "2016-01-31T17:51:28+00:00",
    "isPolitics": false,
    "isGambling": false,
@@ -226,8 +226,8 @@
     200000
    ],
    "score": 30,
-   "views": 82505,
-   "likes": 845,
+   "views": 82515,
+   "likes": 846,
    "published": "2016-11-24T17:58:42+00:00",
    "isPolitics": false,
    "isGambling": false,

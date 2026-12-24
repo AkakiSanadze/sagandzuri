@@ -1,7 +1,7 @@
 {
  "version": 1,
  "formulaVersion": 1,
- "generatedAt": "2026-12-23T09:04:49.395Z",
+ "generatedAt": "2026-12-24T07:13:47.420Z",
  "channelCount": 118,
  "categories": [
   {
@@ -37364,7 +37364,7 @@
    "smoothedRate": 0.028,
    "ratioScore": 0.35,
    "confidenceScore": 0.642,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -37584,7 +37584,7 @@
    "smoothedRate": 0.0537,
    "ratioScore": 0.671,
    "confidenceScore": 0.798,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": true,
    "isGambling": false
   },
@@ -37624,7 +37624,7 @@
    "smoothedRate": 0.0489,
    "ratioScore": 0.611,
    "confidenceScore": 1,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -37744,7 +37744,7 @@
    "smoothedRate": 0.0353,
    "ratioScore": 0.442,
    "confidenceScore": 0.547,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -37824,7 +37824,7 @@
    "smoothedRate": 0.0151,
    "ratioScore": 0.189,
    "confidenceScore": 0.511,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -39283,6 +39283,21 @@
     "lHjkY7Y8w0o",
     "MJcvv_aqVf8",
     "pUtlZKp2Ge4"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "videoIds": [
+    "3_Go_Rrsj-w",
+    "FgZldizvVow",
+    "Z_kjWlKtKow",
+    "bsUh0GxP8_g",
+    "JATSGnHSoQ4",
+    "awnJ7NjpVBI",
+    "cAcrbqgp5iQ",
+    "oudneOmORwg",
+    "m4DfTd0zNjQ",
+    "Cvc98Ni3mQo"
    ]
   }
  ],

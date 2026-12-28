@@ -1,7 +1,7 @@
 {
  "version": 1,
  "formulaVersion": 1,
- "generatedAt": "2026-12-27T09:25:09.304Z",
+ "generatedAt": "2026-12-28T07:13:51.631Z",
  "channelCount": 118,
  "categories": [
   {
@@ -39764,7 +39764,7 @@
    "smoothedRate": 0.0254,
    "ratioScore": 0.317,
    "confidenceScore": 0.739,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -39784,7 +39784,7 @@
    "smoothedRate": 0.0166,
    "ratioScore": 0.208,
    "confidenceScore": 0.715,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": true,
    "isGambling": false
   },
@@ -39924,7 +39924,7 @@
    "smoothedRate": 0.0416,
    "ratioScore": 0.52,
    "confidenceScore": 0.653,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": true,
    "isGambling": false
   },
@@ -40064,7 +40064,7 @@
    "smoothedRate": 0.0173,
    "ratioScore": 0.216,
    "confidenceScore": 0.94,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -40084,7 +40084,7 @@
    "smoothedRate": 0.0289,
    "ratioScore": 0.362,
    "confidenceScore": 0.632,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -40244,7 +40244,7 @@
    "smoothedRate": 0.0118,
    "ratioScore": 0.148,
    "confidenceScore": 0.562,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -40264,7 +40264,7 @@
    "smoothedRate": 0.0239,
    "ratioScore": 0.299,
    "confidenceScore": 0.49,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": true,
    "isGambling": false
   },
@@ -40344,7 +40344,7 @@
    "smoothedRate": 0.0136,
    "ratioScore": 0.17,
    "confidenceScore": 0.835,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -40384,7 +40384,7 @@
    "smoothedRate": 0.0055,
    "ratioScore": 0.069,
    "confidenceScore": 0.511,
-   "isGem": false,
+   "isGem": true,
    "isPolitics": false,
    "isGambling": false
   },
@@ -41744,6 +41744,21 @@
     "VqvFRfm93dc",
     "rhLrcFXSv8o"
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "videoIds": [
+    "EmldejKnMnY",
+    "Wz1QeSjuiX4",
+    "xOLpA0Wt8qA",
+    "4ylaPcz9Ciw",
+    "gSMSgeitdaM",
+    "wogzq3oSsfc",
+    "1tU5_ewhxjs",
+    "oOiZO4pD3MA",
+    "WHubbLbrv-c",
+    "tiE-jGJonjg"
+   ]
   }
  ],
  "weeks": [
@@ -41795,6 +41810,31 @@
     "mjNFuWGAa-o",
     "AeX8YOQ_eY8",
     "RNYCVa8Oh50"
+   ]
+  },
+  {
+   "weekStart": "2026-12-28",
+   "videoIds": [
+    "qfb6ZYXy1rg",
+    "6203xSjugDw",
+    "2vAdkT_guhA",
+    "RriVHWiignY",
+    "KqsaEJMusR0",
+    "eqxiwLEbLBA",
+    "ZqagMHpiLcU",
+    "-Fk7SgrW9mU",
+    "BLvi6Vj8x-s",
+    "Q8xkHySIH88",
+    "p3ZDIUU-0Mw",
+    "NV9WHGfHQc0",
+    "2a890gA4VDQ",
+    "ZsgG1KrUywY",
+    "oLypQnIo_js",
+    "Tfuew8cbmwg",
+    "4GcxDCP_rBs",
+    "cd83TDYgMt4",
+    "i05HuPyF3N8",
+    "9bCtNa5g_T4"
    ]
   }
  ]

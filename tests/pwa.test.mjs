@@ -170,3 +170,8 @@ test('offline: sw.js caches page.css, limits offline.html to navigations, and of
   assert.ok(off.includes('css/tokens.css?v=' + tokV), 'offline.html tokens.css version mismatch');
   assert.ok(p404.includes('css/tokens.css?v=' + tokV), '404.html tokens.css version mismatch');
 });
+
+test('app.js: hashchange before snapshot load is guarded', () => {
+  const app = read('js/app.js');
+  assert.match(app, /function showRoute\(\) \{\s*if \(!state\.snapshot\) return;/, 'showRoute must wait for snapshot before rendering');
+});

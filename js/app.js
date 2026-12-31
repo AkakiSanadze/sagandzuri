@@ -516,6 +516,7 @@
   }
 
   function showRoute() {
+    if (!state.snapshot) return;
     var route = currentRoute();
     ROUTES.forEach(function (r) { document.getElementById('view-' + r).hidden = r !== route; });
     Array.prototype.forEach.call(document.querySelectorAll('.tabbar a, .nav-links a'), function (a) {

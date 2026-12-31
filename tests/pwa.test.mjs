@@ -175,3 +175,10 @@ test('app.js: hashchange before snapshot load is guarded', () => {
   const app = read('js/app.js');
   assert.match(app, /function showRoute\(\) \{\s*if \(!state\.snapshot\) return;/, 'showRoute must wait for snapshot before rendering');
 });
+
+test('app.js: snapshot shape is validated before caching and hydrating', () => {
+  const app = read('js/app.js');
+  assert.ok(app.includes('function validSnapshot('), 'validSnapshot guard is missing');
+  assert.ok(app.includes('validSnapshot(fresh)'), 'fresh snapshot is not validated');
+  assert.ok(app.includes('validSnapshot(cached)'), 'cached snapshot is not validated');
+});

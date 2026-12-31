@@ -538,6 +538,17 @@
     state.cats = new Map((snap.categories || []).map(function (c) { return [c.id, c.label]; }));
   }
 
+  function validSnapshot(snap) {
+    function objects(list) {
+      return Array.isArray(list) && list.every(function (x) { return x && typeof x === 'object'; });
+    }
+    return !!snap && typeof snap === 'object' && !Array.isArray(snap)
+      && objects(snap.videos) && objects(snap.channels) && objects(snap.categories)
+      && Array.isArray(snap.days) && Array.isArray(snap.weeks)
+      && snap.days.every(function (d) { return d && Array.isArray(d.videoIds); })
+      && snap.weeks.every(function (w) { return w && Array.isArray(w.videoIds); });
+  }
+
   function showToast(msg) {
     var t = document.getElementById('toast');
     if (!t) return;
@@ -564,11 +575,16 @@
     try {
       var res = await fetch(DATA_URL, { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      snap = await res.json();
+      var fresh = await res.json();
+      if (!validSnapshot(fresh)) throw new Error('invalid snapshot shape');
+      snap = fresh;
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(snap)); } catch (e) {}
     } catch (err) {
       offline = true;
-      try { snap = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { snap = null; }
+      try {
+        var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        snap = validSnapshot(cached) ? cached : null;
+      } catch (e) { snap = null; }
     }
     if (!snap) snap = { videos: [], days: [], weeks: [], channels: [], categories: [] };
     initPlayer();

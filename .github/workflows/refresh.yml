@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/build-catalog.js
+        env:
+          FEED_CONCURRENCY: '3'
       - run: node --test
       - name: Commit snapshot and thumbnails
         run: |

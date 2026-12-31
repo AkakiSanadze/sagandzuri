@@ -70,6 +70,11 @@ function assertRefreshFeeds(total, failed) {
   }
 }
 
+function feedConcurrency(env) {
+  const n = Number(env && env.FEED_CONCURRENCY);
+  return Number.isInteger(n) && n >= 1 && n <= 32 ? n : 6;
+}
+
 async function main() {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/channels.json'), 'utf8'));
   const prevPath = path.join(ROOT, 'data/snapshot.json');
@@ -77,7 +82,7 @@ async function main() {
 
   const feeds = new Map();
   let failed = 0;
-  await mapLimit(cfg.channels, 6, async (ch) => {
+  await mapLimit(cfg.channels, feedConcurrency(process.env), async (ch) => {
     const feed = await fetchFeed(ch.id);
     if (feed.failed) {
       failed++;
@@ -133,6 +138,6 @@ async function main() {
   }, null, 2));
 }
 
-module.exports = { assertRefreshFeeds };
+module.exports = { assertRefreshFeeds, feedConcurrency };
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

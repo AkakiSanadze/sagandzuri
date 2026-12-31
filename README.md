@@ -47,7 +47,7 @@ node --test tests/channels.test.js
 
 ## დეპლოი
 
-სტატიკური საიტი Vercel-ზე. `.github/workflows/refresh.yml` ყოველ დღეს დილით (06:13 და სარეზერვო 06:43 თბილისის დროით, 02:13/02:43 UTC) ანახლებს snapshot-ს და commit-ს აკეთებს — Vercel თვითონ აქვეყნებს ცვლილებას.
+სტატიკური საიტი Vercel-ზე. `.github/workflows/refresh.yml` ყოველ დღე დილით იწყება (02:13 და სარეზერვო 02:43 UTC; GitHub-ის განრიგი ზოგჯერ რამდენიმე საათით იგვიანებს) და ანახლებს snapshot-ს, აკეთებს commit-ს — Vercel თვითონ აქვეყნებს ცვლილებას.
 
 ## მოვლა
 

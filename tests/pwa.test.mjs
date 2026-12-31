@@ -182,3 +182,12 @@ test('app.js: snapshot shape is validated before caching and hydrating', () => {
   assert.ok(app.includes('validSnapshot(fresh)'), 'fresh snapshot is not validated');
   assert.ok(app.includes('validSnapshot(cached)'), 'cached snapshot is not validated');
 });
+
+test('copy: no exact 06:00 refresh promise and offline page does not claim cached content', () => {
+  const app = read('js/app.js');
+  const off = read('offline.html');
+  const llms = read('llms.txt');
+  assert.equal(app.includes('დილის 6 საათზე'), false, 'app.js still promises 06:00 refresh');
+  assert.equal(off.includes('ნაჩვენებია ბოლოს შენახული ვერსია'), false, 'offline.html claims cached content');
+  assert.equal(llms.includes('06:00-06:45'), false, 'llms.txt still claims fixed 06:00-06:45 update');
+});

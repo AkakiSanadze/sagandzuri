@@ -27,3 +27,8 @@ test('feed: პირველი ვიდეო Shorts-ია, მეორე
 test('feed: XML ენტიტეტები დეკოდირდება', () => {
   assert.equal(decodeEntities('A &amp; B &#8211; &quot;C&quot; &#x10D0;'), 'A & B – "C" ა');
 });
+
+test('feed: უვალიდური რიცხვითი ენტიტეტი არ აგდებს შეცდომას', () => {
+  assert.equal(decodeEntities('A &#x110000; B &#xD800; C'), 'A &#x110000; B &#xD800; C');
+  assert.equal(decodeEntities('&#x1F600;'), '😀');
+});

@@ -64,6 +64,12 @@ async function downloadThumb(id) {
   throw lastErr || new Error('no thumbnail');
 }
 
+function assertRefreshFeeds(total, failed) {
+  if (total > 0 && failed >= total) {
+    throw new Error('all feeds failed; refusing to update snapshot');
+  }
+}
+
 async function main() {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/channels.json'), 'utf8'));
   const prevPath = path.join(ROOT, 'data/snapshot.json');
@@ -80,6 +86,8 @@ async function main() {
     }
     feeds.set(ch.id, feed);
   });
+
+  assertRefreshFeeds(cfg.channels.length, failed);
 
   const nowIso = new Date().toISOString();
   const snap = mergeSnapshot(prev, feeds, cfg, nowIso, loadRules(), loadGamblingRules());
@@ -124,5 +132,7 @@ async function main() {
     channels: cfg.channels.length
   }, null, 2));
 }
+
+module.exports = { assertRefreshFeeds };
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

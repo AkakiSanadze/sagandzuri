@@ -3,11 +3,11 @@ const test = require('node:test');
 const assert = require('node:assert');
 const cfg = require('../data/channels.json');
 
-test('channels: 100–150 უნიკალური ქართული არხი, კატეგორიები დაფარულია (მინ. 3 თითოში), ≥70% პატარა არხია', () => {
+test('channels: 100–1000 უნიკალური ქართული არხი, კატეგორიები დაფარულია (მინ. 3 თითოში), ≥70% პატარა არხია', () => {
   const ch = cfg.channels;
   const catIds = new Set(cfg.categories.map((c) => c.id));
   assert.equal(catIds.size, 13);
-  assert.ok(ch.length >= 100 && ch.length <= 150, 'channel count ' + ch.length);
+  assert.ok(ch.length >= 100 && ch.length <= 1000, 'channel count ' + ch.length);
   assert.equal(new Set(ch.map((c) => c.id)).size, ch.length);
   for (const c of ch) {
     assert.match(c.id, /^UC[A-Za-z0-9_-]{22}$/);

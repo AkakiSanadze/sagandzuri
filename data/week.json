@@ -1,6 +1,6 @@
 {
  "site": "https://sagandzuri.vercel.app",
- "generatedAt": "2027-01-02T09:01:39.704Z",
+ "generatedAt": "2027-01-02T09:34:58.251Z",
  "weekStart": "2026-12-28",
  "count": 20,
  "items": [
@@ -42,7 +42,7 @@
     49999
    ],
    "score": 22,
-   "views": 24587,
+   "views": 24697,
    "likes": 139,
    "published": "2026-12-19T05:00:21+00:00",
    "isPolitics": false,
@@ -272,7 +272,7 @@
     49999
    ],
    "score": 33,
-   "views": 47998,
+   "views": 48000,
    "likes": 610,
    "published": "2026-07-08T19:30:06+00:00",
    "isPolitics": false,
@@ -433,7 +433,7 @@
     null
    ],
    "score": 26,
-   "views": 236639,
+   "views": 236632,
    "likes": 1459,
    "published": "2026-11-29T17:23:05+00:00",
    "isPolitics": false,
